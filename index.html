@@ -6,10 +6,9 @@
   <title>SnapTimer Estúdio Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* VARIÁVEIS DE TEMA */
     :root {
       --bg-outer: #090d16;
       --text-main: #f1f5f9;
@@ -74,12 +73,61 @@
     }
 
     .st-container {
-      max-width: 540px !important;
+      max-width: 550px !important;
       margin: 0 auto !important;
       display: flex !important;
       flex-direction: column !important;
       gap: 12px !important;
     }
+
+    /* BANNER DE COMENTÁRIOS E DECISÃO DE FLUXO */
+    .st-event-banner {
+      display: none;
+      padding: 11px 14px !important;
+      border-radius: 10px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      text-align: center !important;
+      letter-spacing: 0.2px !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+    .st-event-banner.visible { display: block !important; }
+    .st-event-banner.phase-change {
+      background: linear-gradient(135deg, #065f46, #047857) !important;
+      border: 1px solid #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+    .st-event-banner.phase-ended {
+      background: linear-gradient(135deg, #92400e, #b45309) !important;
+      border: 1px solid #fbbf24 !important;
+      color: #fffbeb !important;
+    }
+    .st-event-banner.total-ended {
+      background: linear-gradient(135deg, #991b1b, #dc2626) !important;
+      border: 1px solid #f87171 !important;
+      color: #ffffff !important;
+      font-size: 13px !important;
+    }
+    .st-banner-actions {
+      display: flex !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      margin-top: 8px !important;
+      flex-wrap: wrap !important;
+    }
+    .st-banner-btn {
+      border: none !important;
+      border-radius: 6px !important;
+      padding: 6px 10px !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+    }
+    .st-banner-btn.cont { background: #059669 !important; }
+    .st-banner-btn.regr { background: #d97706 !important; }
+    .st-banner-btn.next { background: #2563eb !important; }
 
     /* CARDS GENÉRICOS */
     .st-card {
@@ -89,7 +137,6 @@
       padding: 14px 16px !important;
       box-shadow: 0 10px 25px -5px var(--shadow-color), 0 8px 10px -6px var(--shadow-color) !important;
       font-size: 13px !important;
-      transition: background-color 0.3s ease, border-color 0.3s ease !important;
     }
 
     .st-card-header {
@@ -121,7 +168,6 @@
       gap: 8px !important;
     }
 
-    /* BOTÕES DE TOGGLE, POPUP & TEMA */
     .st-header-actions {
       display: flex !important;
       align-items: center !important;
@@ -141,14 +187,9 @@
       display: flex !important;
       align-items: center !important;
       gap: 5px !important;
-      transition: all 0.2s ease !important;
-    }
-    .st-toggle-btn:hover {
-      background: var(--toggle-btn-hover) !important;
-      filter: brightness(1.05) !important;
     }
 
-    /* GRUPO POP-UP (SELETOR + BOTÃO) */
+    /* GRUPO POP-UP */
     .st-pip-group {
       display: flex !important;
       align-items: center !important;
@@ -156,7 +197,6 @@
       border: 1px solid #38bdf8 !important;
       border-radius: 6px !important;
       overflow: hidden !important;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25) !important;
     }
 
     .st-pip-select {
@@ -182,10 +222,6 @@
       display: flex !important;
       align-items: center !important;
       gap: 5px !important;
-      transition: all 0.2s ease !important;
-    }
-    .st-pip-btn:hover {
-      filter: brightness(1.12) !important;
     }
     .st-pip-btn.active-pip {
       background: linear-gradient(135deg, #059669, #10b981) !important;
@@ -199,13 +235,6 @@
       cursor: pointer !important;
       padding: 5px 8px !important;
       border-radius: 6px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      transition: all 0.2s ease !important;
-    }
-    .st-theme-btn:hover {
-      background: var(--toggle-btn-hover) !important;
     }
 
     /* STATUS DOT */
@@ -216,12 +245,16 @@
       background-color: #10b981 !important;
       box-shadow: 0 0 10px #10b981 !important;
       display: inline-block !important;
-      transition: all 0.3s ease !important;
     }
     .st-status-dot.overtime {
       background-color: #ef4444 !important;
       box-shadow: 0 0 12px #ef4444 !important;
       animation: blinkDot 0.8s infinite alternate !important;
+    }
+    .st-status-dot.rewinding {
+      background-color: #f59e0b !important;
+      box-shadow: 0 0 12px #f59e0b !important;
+      animation: blinkDot 0.6s infinite alternate !important;
     }
     @keyframes blinkDot {
       from { opacity: 1; }
@@ -274,24 +307,8 @@
       color: var(--text-main) !important;
       outline: none !important;
       width: 100% !important;
-      transition: border-color 0.2s ease !important;
     }
 
-    .st-field select {
-      cursor: pointer !important;
-    }
-
-    .st-field select:focus,
-    .st-field input[type="number"]:focus {
-      border-color: #38bdf8 !important;
-    }
-
-    .st-field input[type="number"]:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-    }
-
-    /* CAIXA DE DESTAQUE CONDICIONAL */
     .st-highlight-box {
       background: rgba(56, 189, 248, 0.06) !important;
       border: 1px dashed rgba(56, 189, 248, 0.35) !important;
@@ -311,10 +328,6 @@
       font-weight: 500 !important;
       color: var(--text-main) !important;
       cursor: pointer !important;
-      transition: background 0.2s ease !important;
-    }
-    .st-check-row:hover {
-      filter: brightness(1.05) !important;
     }
 
     .st-check-row input[type="checkbox"] {
@@ -322,7 +335,6 @@
       accent-color: #ef4444 !important;
       width: 16px !important;
       height: 16px !important;
-      border-radius: 4px !important;
     }
 
     .st-summary-badge {
@@ -358,12 +370,6 @@
       font-size: 11px !important;
       font-weight: 700 !important;
       cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-    }
-    .st-auto-balance-btn:hover {
-      background: #0369a1 !important;
     }
 
     /* BOTÕES */
@@ -381,56 +387,73 @@
       margin-top: 6px !important;
     }
 
+    .st-btn-time-nav {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr 1fr 1fr !important;
+      gap: 6px !important;
+      margin-top: 6px !important;
+    }
+
     .st-btn {
-      padding: 9px 12px !important;
+      padding: 9px 10px !important;
       border-radius: 8px !important;
       border: none !important;
-      font-size: 12px !important;
+      font-size: 11px !important;
       font-weight: 700 !important;
       cursor: pointer !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 4px !important;
       color: #ffffff !important;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
       user-select: none !important;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
     }
-    .st-btn:active {
-      transform: scale(0.97) !important;
+    .st-btn:active { transform: scale(0.97) !important; }
+
+    .st-btn-start { background: linear-gradient(135deg, #059669, #10b981) !important; font-size: 12px !important; }
+    .st-btn-pause { background: linear-gradient(135deg, #d97706, #f59e0b) !important; font-size: 12px !important; }
+    .st-btn-reset { background: var(--input-border) !important; color: var(--text-main) !important; font-size: 12px !important; }
+    
+    .st-btn-intro  { background: #6d28d9 !important; }
+    .st-btn-next   { background: #2563eb !important; }
+    .st-btn-prev   { background: #475569 !important; }
+    .st-btn-cut    { background: #dc2626 !important; }
+    .st-btn-adjust { background: #0284c7 !important; }
+    .st-btn-rewind { background: #b45309 !important; }
+    .st-btn-rewind.active-rew { background: #ea580c !important; box-shadow: 0 0 12px rgba(234, 88, 12, 0.6) !important; }
+    .st-btn-jump   { background: #0d9488 !important; }
+
+    /* BARRA DE SALTO PARA HORÁRIOS POSTERIORES */
+    .st-jump-bar {
+      margin-top: 8px !important;
+      display: flex !important;
+      gap: 6px !important;
+      align-items: center !important;
+    }
+    .st-jump-bar select {
+      flex: 1 !important;
+      padding: 7px 8px !important;
+      border-radius: 8px !important;
+      border: 1px solid var(--input-border) !important;
+      background: var(--input-bg) !important;
+      color: var(--text-main) !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      outline: none !important;
     }
 
-    .st-btn-start { background: linear-gradient(135deg, #059669, #10b981) !important; }
-    .st-btn-start:hover { filter: brightness(1.1) !important; }
-    .st-btn-pause { background: linear-gradient(135deg, #d97706, #f59e0b) !important; }
-    .st-btn-pause:hover { filter: brightness(1.1) !important; }
-    .st-btn-reset { background: var(--input-border) !important; color: var(--text-main) !important; }
-    .st-btn-reset:hover { filter: brightness(1.1) !important; }
-    
-    .st-btn-intro { background: #6d28d9 !important; }
-    .st-btn-intro:hover { background: #5b21b6 !important; }
-    .st-btn-next  { background: #2563eb !important; }
-    .st-btn-next:hover { background: #1d4ed8 !important; }
-    .st-btn-prev  { background: #475569 !important; }
-    .st-btn-prev:hover { background: #334155 !important; }
-    .st-btn-cut   { background: #dc2626 !important; }
-    .st-btn-cut:hover { background: #b91c1c !important; }
-    .st-btn-adjust { background: #0284c7 !important; font-size: 11px !important; }
-    .st-btn-adjust:hover { background: #0369a1 !important; }
-
-    /* JANELAS DOS DISPLAY DE TEMPO */
+    /* JANELAS DOS DISPLAYS DE TEMPO */
     .snap-window {
       background: var(--card-bg) !important;
       border: 1px solid var(--card-border) !important;
       box-shadow: 0 8px 20px var(--shadow-color) !important;
       border-radius: 12px !important;
       overflow: hidden !important;
-      transition: all 0.3s ease !important;
     }
     .snap-window.in-overtime {
       border-color: #ef4444 !important;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.3) !important;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.35) !important;
     }
 
     .snap-titlebar {
@@ -465,11 +488,6 @@
       padding: 2px 6px !important;
       border-radius: 4px !important;
       letter-spacing: 0.5px !important;
-      animation: flashTag 1s infinite alternate !important;
-    }
-    @keyframes flashTag {
-      from { opacity: 1; }
-      to { opacity: 0.4; }
     }
 
     .snap-sys-btns {
@@ -491,11 +509,8 @@
       color: var(--text-muted) !important;
       cursor: pointer !important;
       padding: 0 !important;
-      transition: all 0.2s ease !important;
     }
-    .snap-sys-btn:hover { background: #475569 !important; color: #fff !important; }
     .snap-sys-btn.popout-single:hover { background: #0284c7 !important; color: #fff !important; }
-    .snap-sys-btn.close:hover { background: #ef4444 !important; color: #fff !important; }
 
     .snap-controls-bar {
       background: var(--controls-bg) !important;
@@ -548,10 +563,9 @@
       font-size: 10px !important;
       cursor: pointer !important;
       color: var(--text-main) !important;
-      transition: all 0.15s ease !important;
       padding: 0 !important;
     }
-    .snap-round-btn:hover { background: #38bdf8 !important; color: #0f172a !important; border-color: #38bdf8 !important; }
+    .snap-round-btn:hover { background: #38bdf8 !important; color: #0f172a !important; }
 
     /* DISPLAYS OLEDS */
     .snap-display {
@@ -565,7 +579,6 @@
       margin: 8px !important;
       border-radius: 8px !important;
       user-select: none !important;
-      transition: all 0.2s ease !important;
       background: var(--display-bg) !important;
       border: 1px solid var(--display-border) !important;
     }
@@ -581,13 +594,8 @@
     }
 
     .snap-display.is-negative {
-      animation: pulseOvertime 1.2s infinite alternate !important;
       color: #ef4444 !important;
       text-shadow: 0 0 16px rgba(239, 68, 68, 0.6) !important;
-    }
-    @keyframes pulseOvertime {
-      0% { filter: brightness(1); }
-      100% { filter: brightness(0.8) contrast(1.2); }
     }
 
     /* CARD DE ETAPAS */
@@ -636,8 +644,9 @@
       border: 1px solid var(--stage-border) !important;
       font-size: 12px !important;
       color: var(--text-muted) !important;
-      transition: all 0.2s ease !important;
+      cursor: pointer !important;
     }
+    .st-stage-row:hover { border-color: #38bdf8 !important; }
 
     .st-stage-row.active {
       background: rgba(245, 158, 11, 0.1) !important;
@@ -680,20 +689,28 @@
       font-family: 'Inter', sans-serif !important;
     }
 
+    .st-badge-bonus {
+      background-color: #10b981 !important;
+      color: #064e3b !important;
+      font-size: 9px !important;
+      font-weight: 800 !important;
+      padding: 2px 5px !important;
+      border-radius: 4px !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
     @media (max-width: 480px) {
-      .snap-display {
-        font-size: 38px !important;
-        letter-spacing: -1px !important;
-      }
-      .st-btn-quick-row {
-        grid-template-columns: 1fr 1fr !important;
-      }
+      .snap-display { font-size: 38px !important; }
+      .st-btn-quick-row, .st-btn-time-nav { grid-template-columns: 1fr 1fr !important; }
     }
   </style>
 </head>
 <body>
 <div class="st-outer-wrapper" id="outerWrapper">
   <div class="st-container">
+
+    <!-- BANNER DE COMENTÁRIOS DE TRANSIÇÃO / ENCERRAMENTO / DECISÃO -->
+    <div id="eventBanner" class="st-event-banner"></div>
 
     <!-- PAINEL SUPERIOR: CONFIGURAÇÕES E CONTROLES GERAIS -->
     <div class="st-card">
@@ -703,7 +720,6 @@
           <span>Painel de Gravação</span>
         </div>
         <div class="st-header-actions">
-          <!-- CONTROLE DO POP-UP: PADRÃO OS DOIS + OPÇÃO DE ESCOLHER APENAS UM -->
           <div class="st-pip-group" title="Escolha o que exibir na janela flutuante">
             <select id="selPipMode" class="st-pip-select" aria-label="Modo do Pop-up">
               <option value="both" selected>Os 2 (Padrão)</option>
@@ -768,7 +784,7 @@
             <input type="number" id="inpDev" min="0" max="180" value="32">
           </div>
 
-          <!-- 3. ORIENTAÇÃO (PADRÃO EDITÁVEL) -->
+          <!-- 3. ORIENTAÇÃO -->
           <div class="st-field">
             <label for="inpOrient">
               <span>3. Orientação (min):</span>
@@ -789,37 +805,17 @@
             <input type="number" id="inpSoc" min="0" max="60" value="5">
           </div>
 
-          <!-- 6. MINUTO ENEM -->
-          <div class="st-field">
-            <label for="selEnem">6. Terá Minuto ENEM?</label>
-            <select id="selEnem">
-              <option value="sim" selected>Sim (Ativo)</option>
-              <option value="nao">Não (Redistribuir tempo)</option>
-            </select>
-          </div>
-
-          <!-- CAMPO CONDICIONAL: PARA ONDE VAI O TEMPO DO MINUTO ENEM -->
-          <div class="st-field full st-highlight-box" id="boxEnemRedirect" style="display: none;">
-            <label for="selEnemRedirect">
-              <span>🔀 Para onde vai o tempo do Minuto ENEM?</span>
-              <span class="st-badge-default">Sem Minuto ENEM</span>
-            </label>
-            <select id="selEnemRedirect">
-              <option value="dev" selected>Somar ao Desenvolvimento (+3 min)</option>
-              <option value="soc">Somar à Socialização (+3 min)</option>
-            </select>
-          </div>
-
+          <!-- 6. MINUTO ENEM (REGRA DO ZERO: SE NÃO TIVER, COLOQUE 0) -->
           <div class="st-field">
             <label for="inpEnem">
-              <span>Tempo Minuto ENEM (min):</span>
+              <span>6. Minuto ENEM (0 = sem):</span>
               <span class="st-badge-default">Padrão: 3</span>
             </label>
             <input type="number" id="inpEnem" min="0" max="30" value="3">
           </div>
 
-          <!-- 7. CONCLUSÃO (PADRÃO EDITÁVEL) -->
-          <div class="st-field">
+          <!-- 7. CONCLUSÃO -->
+          <div class="st-field full">
             <label for="inpConcl">
               <span>7. Conclusão (min):</span>
               <span class="st-badge-default">Padrão: 4</span>
@@ -827,33 +823,29 @@
             <input type="number" id="inpConcl" min="0" max="60" value="4">
           </div>
 
+          <!-- COMPORTAMENTO AO ZERAR / CONTINUAR OU NÃO -->
           <div class="st-field full">
-            <label for="selCutStrategy">Forma de Desconto de Estouro:</label>
+            <label for="selZeroAction">Ao Zerar a Etapa (Continuar ou Não):</label>
+            <select id="selZeroAction">
+              <option value="continue_neg" selected>▶ Continuar contando negativo (exibe sinal -)</option>
+              <option value="stop_rewind">⏪ Não continuar (Pausar e permitir regredir tempo)</option>
+              <option value="auto_next">⏭ Adiantar automaticamente para o horário posterior</option>
+            </select>
+          </div>
+
+          <div class="st-field full">
+            <label for="selCutStrategy">Forma de Compensação (Estouro ou Sobra):</label>
             <select id="selCutStrategy">
-              <option value="conclusion" selected>Descontar da Conclusão primeiro</option>
-              <option value="cascade">Descontar em cascata das próximas</option>
-              <option value="proportional">Dividir desconto entre próximas fases</option>
+              <option value="conclusion" selected>Compensar na Conclusão primeiro (Sobra vai pra próxima)</option>
+              <option value="cascade">Compensar em cascata nas próximas etapas</option>
+              <option value="proportional">Dividir diferença entre próximas fases</option>
             </select>
           </div>
 
           <div class="st-field full">
             <label class="st-check-row">
               <input type="checkbox" id="chkAutoDeductOvertime" checked>
-              <span>Descontar automaticamente o tempo estourado das etapas seguintes</span>
-            </label>
-          </div>
-
-          <div class="st-field full">
-            <label class="st-check-row">
-              <input type="checkbox" id="chkAllowOvertime" checked>
-              <span>Permitir contagem negativa após zerar (exibe sinal negativo -)</span>
-            </label>
-          </div>
-
-          <div class="st-field full">
-            <label class="st-check-row">
-              <input type="checkbox" id="chkAutoAdvance">
-              <span>Avançar de fase automaticamente ao zerar</span>
+              <span>Transferir automaticamente sobras e estouros para as etapas seguintes</span>
             </label>
           </div>
 
@@ -881,23 +873,39 @@
       </div>
 
       <div class="st-btn-quick-row">
-        <button type="button" id="btnGoIntro" class="st-btn st-btn-intro" title="Vai diretamente para a Introdução e ajusta a contagem">
+        <button type="button" id="btnGoIntro" class="st-btn st-btn-intro" title="Vai diretamente para a Introdução">
           ⏮ Introdução
         </button>
         <button type="button" id="btnPrevPhase" class="st-btn st-btn-prev" title="Volta para a etapa anterior">
           ◀ Anterior
         </button>
-        <button type="button" id="btnNextPhase" class="st-btn st-btn-next" title="Avança para a próxima etapa aplicando compensação se houver">
+        <button type="button" id="btnNextPhase" class="st-btn st-btn-next" title="Adianta para o horário posterior transferindo sobra/estouro">
           Próxima ▶
         </button>
       </div>
 
-      <div class="st-btn-quick-row">
-        <button type="button" id="btnManualCompensate" class="st-btn st-btn-cut" title="Aplica imediatamente o corte do excesso decorrido nas próximas fases">
-          ✂ Compensar Estouro
+      <!-- CONTROLES DE REGRESSÃO DE TEMPO E COMPENSAÇÃO -->
+      <div class="st-btn-time-nav">
+        <button type="button" id="btnToggleRewindMode" class="st-btn st-btn-rewind" title="Inverte o cronômetro para regredir (devolver) tempo continuamente">
+          ⏪ Regredir: OFF
         </button>
-        <button type="button" id="btnAddMin" class="st-btn st-btn-adjust" title="Adiciona 1 minuto na fase atual">+1 Min</button>
-        <button type="button" id="btnSubMin" class="st-btn st-btn-adjust" title="Subtrai 1 minuto da fase atual">-1 Min</button>
+        <button type="button" id="btnRewind30Sec" class="st-btn st-btn-rewind" title="Regride 30 segundos imediatamente">
+          ⏪ -30s
+        </button>
+        <button type="button" id="btnAddMin" class="st-btn st-btn-adjust" title="Adiciona +1 minuto nesta etapa">+1m Meta</button>
+        <button type="button" id="btnManualCompensate" class="st-btn st-btn-cut" title="Corta o estouro das próximas fases">
+          ✂ Compensar
+        </button>
+      </div>
+
+      <!-- SALTAR PARA HORÁRIOS POSTERIORES -->
+      <div class="st-jump-bar">
+        <select id="selJumpStage" aria-label="Selecionar horário posterior">
+          <option value="">Adiantar para horário posterior...</option>
+        </select>
+        <button type="button" id="btnJumpStage" class="st-btn st-btn-jump" title="Salta diretamente para a etapa selecionada">
+          ⏭ Adiantar Horário
+        </button>
       </div>
     </div>
 
@@ -907,12 +915,10 @@
         <div class="snap-title-text">
           <span>⏱️</span>
           <span>SnapTimer - <strong id="lblPhaseTitle">Introdução</strong></span>
-          <span class="snap-overtime-tag" id="tagOvertimePhase">ESTOURO DE FASE</span>
+          <span class="snap-overtime-tag" id="tagOvertimePhase">ETAPA ENCERRADA</span>
         </div>
         <div class="snap-sys-btns">
-          <button type="button" class="snap-sys-btn">_</button>
           <button type="button" class="snap-sys-btn popout-single" id="btnPopSinglePhase" title="Destacar apenas este cronômetro (Fase Atual) em Pop-up">❐</button>
-          <button type="button" class="snap-sys-btn close">✕</button>
         </div>
       </div>
 
@@ -923,8 +929,9 @@
           <span>min</span>
         </div>
         <div class="snap-action-btns">
+          <button type="button" class="snap-round-btn" id="btnMiniRewind1" title="Regredir 30s">⏪</button>
           <button type="button" class="snap-round-btn" id="btnMiniPlay1" title="Iniciar / Pausar">▶</button>
-          <button type="button" class="snap-round-btn" id="btnMiniReset1" title="Parar e Reiniciar">■</button>
+          <button type="button" class="snap-round-btn" id="btnMiniReset1" title="Reiniciar">■</button>
         </div>
       </div>
 
@@ -939,12 +946,10 @@
         <div class="snap-title-text">
           <span>🎬</span>
           <span>SnapTimer - <strong id="lblTotalStatus">Tempo Total de Gravação</strong></span>
-          <span class="snap-overtime-tag" id="tagOvertimeTotal">GRAVAÇÃO ESTOURADA</span>
+          <span class="snap-overtime-tag" id="tagOvertimeTotal">TEMPO GERAL ENCERRADO</span>
         </div>
         <div class="snap-sys-btns">
-          <button type="button" class="snap-sys-btn">_</button>
           <button type="button" class="snap-sys-btn popout-single" id="btnPopSingleTotal" title="Destacar apenas este cronômetro (Tempo Total) em Pop-up">❐</button>
-          <button type="button" class="snap-sys-btn close">✕</button>
         </div>
       </div>
 
@@ -955,8 +960,9 @@
           <span>min</span>
         </div>
         <div class="snap-action-btns">
+          <button type="button" class="snap-round-btn" id="btnMiniRewind2" title="Regredir 30s">⏪</button>
           <button type="button" class="snap-round-btn" id="btnMiniPlay2" title="Iniciar / Pausar">▶</button>
-          <button type="button" class="snap-round-btn" id="btnMiniReset2" title="Parar e Reiniciar">■</button>
+          <button type="button" class="snap-round-btn" id="btnMiniReset2" title="Reiniciar">■</button>
         </div>
       </div>
 
@@ -965,11 +971,11 @@
       </div>
     </div>
 
-    <!-- PAINEL INFERIOR RECOLHÍVEL: LISTA DAS ETAPAS E COMPENSAÇÕES -->
+    <!-- PAINEL INFERIOR RECOLHÍVEL: LISTA DAS ETAPAS -->
     <div class="st-stage-card">
       <div class="st-stage-header has-bottom-margin" id="stageCardHeader">
-        <span id="lblProgress">Etapa 1 de 7</span>
-        <button type="button" id="btnToggleStages" class="st-toggle-btn" title="Alternar visibilidade do planejamento de etapas">
+        <span id="lblProgress">Etapa 1 de 7 (Clique para adiantar)</span>
+        <button type="button" id="btnToggleStages" class="st-toggle-btn">
           <span id="txtToggleStages">Ocultar Etapas</span>
           <span id="icoToggleStages">▲</span>
         </button>
@@ -985,6 +991,7 @@
 <script>
   (function () {
     let running = false;
+    let rewinding = false;
     let timerId = null;
     let totalTargetSec = 0;
     let elapsedSec = 0;
@@ -993,7 +1000,12 @@
     let currentStageIndex = 0;
     let totalDeductedSoFar = 0;
 
-    // Referência da janela flutuante (Document PiP ou Popup clássico)
+    let currentBannerHtml = "";
+    let currentBannerType = "";
+    let bannerTimeoutId = null;
+    let totalEndedNotified = false;
+    let stageZeroPromptShown = false;
+
     let pipWindowRef = null;
 
     let audioCtx = null;
@@ -1004,16 +1016,13 @@
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (AudioContextClass) audioCtx = new AudioContextClass();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         if (!audioCtx) return;
 
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
         gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
 
@@ -1021,13 +1030,12 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        console.warn("Alerta sonoro:", e);
-      }
+      } catch (e) {}
     }
 
     // Elementos do DOM
     const outerWrapper = document.getElementById("outerWrapper");
+    const eventBanner = document.getElementById("eventBanner");
     const btnThemeToggle = document.getElementById("btnThemeToggle");
     const icoTheme = document.getElementById("icoTheme");
     const selPipMode = document.getElementById("selPipMode");
@@ -1041,22 +1049,17 @@
     const boxCustomTotal = document.getElementById("boxCustomTotal");
     const inpCustomTotal = document.getElementById("inpCustomTotal");
 
-    // Inputs numéricos das 7 etapas
     const inpIntro = document.getElementById("inpIntro");
     const inpDev = document.getElementById("inpDev");
     const inpOrient = document.getElementById("inpOrient");
     const inpExec = document.getElementById("inpExec");
     const inpSoc = document.getElementById("inpSoc");
-    const selEnem = document.getElementById("selEnem");
-    const boxEnemRedirect = document.getElementById("boxEnemRedirect");
-    const selEnemRedirect = document.getElementById("selEnemRedirect");
     const inpEnem = document.getElementById("inpEnem");
     const inpConcl = document.getElementById("inpConcl");
 
+    const selZeroAction = document.getElementById("selZeroAction");
     const selCutStrategy = document.getElementById("selCutStrategy");
     const chkAutoDeductOvertime = document.getElementById("chkAutoDeductOvertime");
-    const chkAllowOvertime = document.getElementById("chkAllowOvertime");
-    const chkAutoAdvance = document.getElementById("chkAutoAdvance");
     const chkAudioAlert = document.getElementById("chkAudioAlert");
     const summaryBadge = document.getElementById("summaryBadge");
     const mainStatusDot = document.getElementById("mainStatusDot");
@@ -1067,16 +1070,20 @@
     const btnGoIntro = document.getElementById("btnGoIntro");
     const btnPrevPhase = document.getElementById("btnPrevPhase");
     const btnNextPhase = document.getElementById("btnNextPhase");
+    const btnToggleRewindMode = document.getElementById("btnToggleRewindMode");
+    const btnRewind30Sec = document.getElementById("btnRewind30Sec");
     const btnManualCompensate = document.getElementById("btnManualCompensate");
     const btnAddMin = document.getElementById("btnAddMin");
-    const btnSubMin = document.getElementById("btnSubMin");
+    const selJumpStage = document.getElementById("selJumpStage");
+    const btnJumpStage = document.getElementById("btnJumpStage");
 
+    const btnMiniRewind1 = document.getElementById("btnMiniRewind1");
     const btnMiniPlay1 = document.getElementById("btnMiniPlay1");
     const btnMiniReset1 = document.getElementById("btnMiniReset1");
+    const btnMiniRewind2 = document.getElementById("btnMiniRewind2");
     const btnMiniPlay2 = document.getElementById("btnMiniPlay2");
     const btnMiniReset2 = document.getElementById("btnMiniReset2");
 
-    // Elementos de Recolher / Expandir
     const btnToggleCfg = document.getElementById("btnToggleCfg");
     const txtToggleCfg = document.getElementById("txtToggleCfg");
     const icoToggleCfg = document.getElementById("icoToggleCfg");
@@ -1102,7 +1109,105 @@
     const tagOvertimePhase = document.getElementById("tagOvertimePhase");
     const tagOvertimeTotal = document.getElementById("tagOvertimeTotal");
 
-    // GERENCIAMENTO DE TEMA
+    // COMENTÁRIOS E ESCOLHAS DE CONTINUIDADE / REGRESSÃO / SALTO
+    function showEventComment(htmlMessage, type = "phase-change", persist = false, withDecisionButtons = false) {
+      if (bannerTimeoutId) {
+        clearTimeout(bannerTimeoutId);
+        bannerTimeoutId = null;
+      }
+
+      let fullHtml = `<div>${htmlMessage}</div>`;
+      if (withDecisionButtons) {
+        fullHtml += `
+          <div class="st-banner-actions">
+            <button type="button" class="st-banner-btn cont" data-action="continue">▶ Continuar Contando</button>
+            <button type="button" class="st-banner-btn regr" data-action="rewind">⏪ Não Continuar (Regredir Tempo)</button>
+            <button type="button" class="st-banner-btn next" data-action="next">⏭ Adiantar Horário Posterior</button>
+          </div>
+        `;
+      }
+
+      currentBannerHtml = fullHtml;
+      currentBannerType = type;
+
+      eventBanner.innerHTML = fullHtml;
+      eventBanner.className = `st-event-banner visible ${type}`;
+
+      if (withDecisionButtons) {
+        bindBannerActionButtons(eventBanner);
+      }
+
+      syncPipBanner();
+
+      if (!persist && !withDecisionButtons) {
+        bannerTimeoutId = setTimeout(() => {
+          clearEventComment();
+        }, 5500);
+      }
+    }
+
+    function bindBannerActionButtons(containerEl) {
+      const btnCont = containerEl.querySelector('[data-action="continue"]');
+      const btnRegr = containerEl.querySelector('[data-action="rewind"]');
+      const btnNext = containerEl.querySelector('[data-action="next"]');
+
+      if (btnCont) {
+        btnCont.addEventListener("click", () => {
+          selZeroAction.value = "continue_neg";
+          rewinding = false;
+          updateRewindButtonUI();
+          if (!running) startTimer();
+          showEventComment("▶ Continuando contagem na etapa atual (tempo excedente ativo)", "phase-change");
+        });
+      }
+      if (btnRegr) {
+        btnRegr.addEventListener("click", () => {
+          rewinding = true;
+          updateRewindButtonUI();
+          if (!running) startTimer();
+          showEventComment("⏪ Modo Regressão Ativo: O tempo está sendo devolvido!", "phase-ended");
+        });
+      }
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          rewinding = false;
+          updateRewindButtonUI();
+          advanceToNextStage(true);
+        });
+      }
+    }
+
+    function clearEventComment() {
+      if (bannerTimeoutId) {
+        clearTimeout(bannerTimeoutId);
+        bannerTimeoutId = null;
+      }
+      currentBannerHtml = "";
+      currentBannerType = "";
+      eventBanner.className = "st-event-banner";
+      eventBanner.innerHTML = "";
+      syncPipBanner();
+    }
+
+    function syncPipBanner() {
+      if (!pipWindowRef || pipWindowRef.closed) return;
+      try {
+        if (pipWindowRef.isIndependent && pipWindowRef.isIndependent()) return;
+        const pipBanner = pipWindowRef.document.getElementById("pipEventBanner");
+        if (!pipBanner) return;
+
+        if (currentBannerHtml) {
+          pipBanner.innerHTML = currentBannerHtml;
+          pipBanner.className = `pip-banner visible ${currentBannerType}`;
+          bindBannerActionButtons(pipBanner);
+        } else {
+          pipBanner.className = "pip-banner";
+          pipBanner.innerHTML = "";
+        }
+      } catch (e) {}
+    }
+
+    // TEMA
     function setTheme(theme) {
       if (theme === 'light') {
         outerWrapper.setAttribute('data-theme', 'light');
@@ -1114,15 +1219,11 @@
         localStorage.setItem('snaptimer_theme', 'dark');
       }
     }
-
-    function toggleTheme() {
-      const currentTheme = outerWrapper.getAttribute('data-theme');
-      setTheme(currentTheme === 'light' ? 'dark' : 'light');
-    }
-
     const savedTheme = localStorage.getItem('snaptimer_theme') || 'dark';
     setTheme(savedTheme);
-    btnThemeToggle.addEventListener('click', toggleTheme);
+    btnThemeToggle.addEventListener('click', () => {
+      setTheme(outerWrapper.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
 
     function formatTimeWithSign(seconds) {
       const isNeg = seconds < 0;
@@ -1130,8 +1231,7 @@
       const h = Math.floor(total / 3600);
       const m = Math.floor((total % 3600) / 60);
       const s = total % 60;
-      const sign = isNeg ? "-" : "";
-      return `${sign}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${isNeg ? "-" : ""}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function formatMinutesOnly(seconds) {
@@ -1161,7 +1261,6 @@
 
     function applyPlanPreset() {
       const planVal = selSessionPlan.value;
-
       if (planVal === "custom") {
         boxCustomTotal.style.display = "flex";
         const targetCustom = readSafeInt(inpCustomTotal, 50);
@@ -1176,143 +1275,93 @@
         boxCustomTotal.style.display = "none";
         const plan = parseInt(planVal, 10);
         if (plan === 42) {
-          inpIntro.value = 4;
-          inpDev.value = 21;
-          inpOrient.value = 2;
-          inpExec.value = 4;
-          inpSoc.value = 4;
-          inpEnem.value = 3;
-          inpConcl.value = 4;
+          inpIntro.value = 4; inpDev.value = 21; inpOrient.value = 2;
+          inpExec.value = 4; inpSoc.value = 4; inpEnem.value = 3; inpConcl.value = 4;
         } else if (plan === 57) {
-          inpIntro.value = 5;
-          inpDev.value = 32;
-          inpOrient.value = 2;
-          inpExec.value = 5;
-          inpSoc.value = 5;
-          inpEnem.value = 3;
-          inpConcl.value = 4;
+          inpIntro.value = 5; inpDev.value = 32; inpOrient.value = 2;
+          inpExec.value = 5; inpSoc.value = 5; inpEnem.value = 3; inpConcl.value = 4;
         } else if (plan === 60) {
-          inpIntro.value = 5;
-          inpDev.value = 32;
-          inpOrient.value = 2;
-          inpExec.value = 5;
-          inpSoc.value = 5;
-          inpEnem.value = 3;
-          inpConcl.value = 8;
+          inpIntro.value = 5; inpDev.value = 32; inpOrient.value = 2;
+          inpExec.value = 5; inpSoc.value = 5; inpEnem.value = 3; inpConcl.value = 8;
         }
       }
       buildInitialSchedule(false);
     }
 
     function getDesiredTargetMinutes() {
-      const planVal = selSessionPlan.value;
-      if (planVal === "custom") {
-        return readSafeInt(inpCustomTotal, 50);
-      }
-      return parseInt(planVal, 10);
+      return selSessionPlan.value === "custom" ? readSafeInt(inpCustomTotal, 50) : parseInt(selSessionPlan.value, 10);
     }
 
+    // HOT-STATE UPDATE: PRESERVA ELAPSEDSEC E ETAPA ATUAL AO EDITAR COM CRONÔMETRO RODANDO
     function buildInitialSchedule(resetProgress = true) {
+      const prevStagesMap = {};
+      const prevActiveId = (!resetProgress && stages[currentStageIndex]) ? stages[currentStageIndex].id : null;
+
+      if (!resetProgress) {
+        stages.forEach(s => {
+          prevStagesMap[s.id] = s.elapsedSec;
+        });
+      }
+
       const introMin = readSafeInt(inpIntro, 0);
       const introMode = selIntroMode.value;
-      const devBaseMin = readSafeInt(inpDev, 0);
-      const orientMin = readSafeInt(inpOrient, 2);
+      const devMin = readSafeInt(inpDev, 0);
+      const orientMin = readSafeInt(inpOrient, 0);
       const execMin = readSafeInt(inpExec, 0);
-      const socBaseMin = readSafeInt(inpSoc, 0);
-      const hasEnem = selEnem.value === "sim";
-      const enemRedirect = selEnemRedirect.value;
-      const enemMin = readSafeInt(inpEnem, 3);
-      const conclMin = readSafeInt(inpConcl, 4);
-
-      boxEnemRedirect.style.display = hasEnem ? "none" : "flex";
-      inpEnem.disabled = false;
-
-      let effectiveDevMin = devBaseMin;
-      let effectiveSocMin = socBaseMin;
-
-      if (!hasEnem && enemMin > 0) {
-        if (enemRedirect === "dev") {
-          effectiveDevMin += enemMin;
-        } else {
-          effectiveSocMin += enemMin;
-        }
-      }
+      const socMin = readSafeInt(inpSoc, 0);
+      const enemMin = readSafeInt(inpEnem, 0);
+      const conclMin = readSafeInt(inpConcl, 0);
 
       let calculatedStages = [];
 
+      // Regra do Zero: qualquer etapa com valor 0 é ignorada automaticamente
       if (introMode === "include_add" && introMin > 0) {
         calculatedStages.push({
-          id: 'intro',
-          name: "Introdução",
-          originalSec: introMin * 60,
-          allocatedSec: introMin * 60,
-          elapsedSec: 0
+          id: 'intro', name: "Introdução",
+          originalSec: introMin * 60, allocatedSec: introMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['intro'] || 0)
         });
       }
-
-      if (effectiveDevMin > 0) {
-        const devLabel = (!hasEnem && enemRedirect === "dev" && enemMin > 0)
-          ? `Desenvolvimento (+${enemMin}m ENEM)`
-          : "Desenvolvimento";
+      if (devMin > 0) {
         calculatedStages.push({
-          id: 'dev',
-          name: devLabel,
-          originalSec: effectiveDevMin * 60,
-          allocatedSec: effectiveDevMin * 60,
-          elapsedSec: 0
+          id: 'dev', name: "Desenvolvimento",
+          originalSec: devMin * 60, allocatedSec: devMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['dev'] || 0)
         });
       }
-
       if (orientMin > 0) {
         calculatedStages.push({
-          id: 'orient',
-          name: "Orientação",
-          originalSec: orientMin * 60,
-          allocatedSec: orientMin * 60,
-          elapsedSec: 0
+          id: 'orient', name: "Orientação",
+          originalSec: orientMin * 60, allocatedSec: orientMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['orient'] || 0)
         });
       }
-
       if (execMin > 0) {
         calculatedStages.push({
-          id: 'exec',
-          name: "Execução",
-          originalSec: execMin * 60,
-          allocatedSec: execMin * 60,
-          elapsedSec: 0
+          id: 'exec', name: "Execução",
+          originalSec: execMin * 60, allocatedSec: execMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['exec'] || 0)
         });
       }
-
-      if (effectiveSocMin > 0) {
-        const socLabel = (!hasEnem && enemRedirect === "soc" && enemMin > 0)
-          ? `Socialização (+${enemMin}m ENEM)`
-          : "Socialização";
+      if (socMin > 0) {
         calculatedStages.push({
-          id: 'soc',
-          name: socLabel,
-          originalSec: effectiveSocMin * 60,
-          allocatedSec: effectiveSocMin * 60,
-          elapsedSec: 0
+          id: 'soc', name: "Socialização",
+          originalSec: socMin * 60, allocatedSec: socMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['soc'] || 0)
         });
       }
-
-      if (hasEnem && enemMin > 0) {
+      if (enemMin > 0) {
         calculatedStages.push({
-          id: 'enem',
-          name: "Minuto ENEM",
-          originalSec: enemMin * 60,
-          allocatedSec: enemMin * 60,
-          elapsedSec: 0
+          id: 'enem', name: "Minuto ENEM",
+          originalSec: enemMin * 60, allocatedSec: enemMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['enem'] || 0)
         });
       }
-
       if (conclMin > 0) {
         calculatedStages.push({
-          id: 'concl',
-          name: "Conclusão",
-          originalSec: conclMin * 60,
-          allocatedSec: conclMin * 60,
-          elapsedSec: 0
+          id: 'concl', name: "Conclusão",
+          originalSec: conclMin * 60, allocatedSec: conclMin * 60,
+          elapsedSec: resetProgress ? 0 : (prevStagesMap['concl'] || 0)
         });
       }
 
@@ -1323,28 +1372,50 @@
         elapsedSec = 0;
         currentStageIndex = 0;
         totalDeductedSoFar = 0;
-        stages.forEach(st => st.elapsedSec = 0);
-      } else if (currentStageIndex >= stages.length) {
-        currentStageIndex = Math.max(0, stages.length - 1);
+        totalEndedNotified = false;
+        stageZeroPromptShown = false;
+        rewinding = false;
+        updateRewindButtonUI();
+        clearEventComment();
+      } else {
+        if (prevActiveId) {
+          const foundIdx = stages.findIndex(s => s.id === prevActiveId);
+          if (foundIdx !== -1) {
+            currentStageIndex = foundIdx;
+          } else if (currentStageIndex >= stages.length) {
+            currentStageIndex = Math.max(0, stages.length - 1);
+          }
+        } else if (currentStageIndex >= stages.length) {
+          currentStageIndex = Math.max(0, stages.length - 1);
+        }
+
+        const activeSt = stages[currentStageIndex];
+        if (activeSt && (activeSt.allocatedSec - activeSt.elapsedSec) > 0) {
+          stageZeroPromptShown = false;
+        }
+        if ((totalTargetSec - elapsedSec) > 0) {
+          totalEndedNotified = false;
+        }
       }
 
-      const effectiveTotalMin = Math.round(totalTargetSec / 60);
-      renderSummaryBadge(effectiveTotalMin, conclMin, introMin, introMode);
+      populateJumpSelect();
+      renderSummaryBadge(Math.round(totalTargetSec / 60), conclMin, introMin, introMode);
       updateDisplays();
+    }
+
+    function populateJumpSelect() {
+      selJumpStage.innerHTML = `<option value="">Adiantar para horário posterior...</option>` +
+        stages.map((st, idx) => {
+          const mins = Math.round(st.allocatedSec / 60);
+          return `<option value="${idx}">${idx + 1}. ${st.name} (${mins} min)</option>`;
+        }).join('');
     }
 
     function renderSummaryBadge(totalMin, conclMin, introMin, introMode) {
       const desiredMin = getDesiredTargetMinutes();
       const diffMin = desiredMin - totalMin;
-
-      const modeText = introMode === "include_add" 
-        ? `Introdução: <strong>${introMin}m</strong>` 
-        : `Introdução: <strong>descontada</strong>`;
-
-      let html = `
-        Soma Atual: <strong>${totalMin} min</strong> (Meta: <strong>${desiredMin} min</strong>) | 
-        ${modeText}
-      `;
+      const modeText = introMode === "include_add" ? `Introdução: <strong>${introMin}m</strong>` : `Introdução: <strong>descontada</strong>`;
+      let html = `Soma Atual: <strong>${totalMin} min</strong> (Meta: <strong>${desiredMin} min</strong>) | ${modeText}`;
 
       if (diffMin !== 0) {
         if (diffMin > 0) {
@@ -1354,34 +1425,28 @@
         } else {
           const excess = Math.abs(diffMin);
           summaryBadge.className = "st-summary-badge alert-error";
-          html += `<br>🚨 <strong>Atenção: Faltam ${excess} min no tempo total</strong> (as etapas somam ${totalMin} min, passando ${excess} min da meta de ${desiredMin} min). Reduza etapas ou aumente o tempo total.`;
+          html += `<br>🚨 <strong>Atenção: Faltam ${excess} min no tempo total</strong> (as etapas somam ${totalMin} min).`;
         }
       } else {
-        summaryBadge.className = totalDeductedSoFar > 0 ? "st-summary-badge alert-cut" : "st-summary-badge";
-        html += ` | ✅ <strong>Grade fechada com precisão!</strong>`;
-      }
-
-      if (totalDeductedSoFar > 0) {
-        html += ` | <span style="color:#f87171;font-weight:700;">✂ ${Math.round(totalDeductedSoFar)}s compensados!</span>`;
+        summaryBadge.className = totalDeductedSoFar !== 0 ? "st-summary-badge alert-cut" : "st-summary-badge";
+        html += ` | ✅ <strong>Grade fechada!</strong>`;
       }
 
       summaryBadge.innerHTML = html;
-
       const btnAutoFixDiff = document.getElementById("btnAutoFixDiff");
       if (btnAutoFixDiff) {
         btnAutoFixDiff.addEventListener("click", () => {
-          const currentDev = readSafeInt(inpDev, 0);
-          inpDev.value = currentDev + diffMin;
+          inpDev.value = readSafeInt(inpDev, 0) + diffMin;
           buildInitialSchedule(false);
         });
       }
     }
 
+    // COMPENSAÇÃO DE ESTOURO (deltaSec > 0)
     function applyOvertimeCut(overtimeSec) {
       if (overtimeSec <= 0) return 0;
       const strategy = selCutStrategy.value;
       let remainingToDeduct = overtimeSec;
-
       const subsequentStages = stages.slice(currentStageIndex + 1);
       if (subsequentStages.length === 0) return 0;
 
@@ -1392,7 +1457,6 @@
           conclusionStage.allocatedSec -= cut;
           remainingToDeduct -= cut;
         }
-
         if (remainingToDeduct > 0) {
           for (let i = stages.length - 2; i > currentStageIndex; i--) {
             const cut = Math.min(stages[i].allocatedSec, remainingToDeduct);
@@ -1422,27 +1486,92 @@
 
       const totalCutApplied = overtimeSec - remainingToDeduct;
       totalDeductedSoFar += totalCutApplied;
-      const lastConclMin = stages.length > 0 ? Math.round(stages[stages.length - 1].allocatedSec / 60) : 0;
-      renderSummaryBadge(Math.round(totalTargetSec / 60), lastConclMin, readSafeInt(inpIntro, 0), selIntroMode.value);
+      renderSummaryBadge(Math.round(totalTargetSec / 60), 0, readSafeInt(inpIntro, 0), selIntroMode.value);
       return totalCutApplied;
     }
 
-    // =========================================================================
-    // JANELA FLUTUANTE / POP-UP ESTILO YOUTUBE (VISUAL IDÊNTICO AO DA IMAGEM)
-    // =========================================================================
-    function applyPipLayoutVisibility() {
-      if (!pipWindowRef || pipWindowRef.closed) return;
-      const doc = pipWindowRef.document;
-      const boxPhase = doc.getElementById("pipWinPhase");
-      const boxTotal = doc.getElementById("pipWinTotal");
-      const mode = selPipMode.value; // 'both', 'phase', 'total'
+    // TRANSFERÊNCIA DE SOBRA POSITIVA ("CHAMAR A VINHETA ANTES DA HORA")
+    function applyUnusedBonus(unusedSec) {
+      if (unusedSec <= 0) return 0;
+      const strategy = selCutStrategy.value;
+      const subsequentStages = stages.slice(currentStageIndex + 1);
+      if (subsequentStages.length === 0) return 0;
 
-      if (boxPhase && boxTotal) {
-        boxPhase.style.display = (mode === "both" || mode === "phase") ? "block" : "none";
-        boxTotal.style.display = (mode === "both" || mode === "total") ? "block" : "none";
+      if (strategy === "proportional" && subsequentStages.length > 1) {
+        const totalSubSec = subsequentStages.reduce((sum, s) => sum + s.allocatedSec, 0);
+        if (totalSubSec > 0) {
+          let distributed = 0;
+          subsequentStages.forEach((s, idx) => {
+            if (idx === subsequentStages.length - 1) {
+              s.allocatedSec += (unusedSec - distributed);
+            } else {
+              const share = Math.round(unusedSec * (s.allocatedSec / totalSubSec));
+              s.allocatedSec += share;
+              distributed += share;
+            }
+          });
+        } else {
+          subsequentStages[0].allocatedSec += unusedSec;
+        }
+      } else {
+        // Por padrão ("conclusion" ou "cascade"), soma o tempo que sobrou diretamente na próxima etapa imediata
+        subsequentStages[0].allocatedSec += unusedSec;
+      }
+
+      totalDeductedSoFar -= unusedSec;
+      renderSummaryBadge(Math.round(totalTargetSec / 60), 0, readSafeInt(inpIntro, 0), selIntroMode.value);
+      return unusedSec;
+    }
+
+    // REGRESSÃO DE TEMPO E SALTO PARA HORÁRIOS POSTERIORES
+    function updateRewindButtonUI() {
+      if (rewinding) {
+        btnToggleRewindMode.textContent = "⏪ Regredir: ON";
+        btnToggleRewindMode.classList.add("active-rew");
+      } else {
+        btnToggleRewindMode.textContent = "⏪ Regredir: OFF";
+        btnToggleRewindMode.classList.remove("active-rew");
       }
     }
 
+    function rewindTimeSeconds(secToRewind) {
+      const stage = stages[currentStageIndex];
+      if (stage) {
+        stage.elapsedSec = Math.max(0, stage.elapsedSec - secToRewind);
+        if (stage.allocatedSec - stage.elapsedSec > 0) stageZeroPromptShown = false;
+      }
+      elapsedSec = Math.max(0, elapsedSec - secToRewind);
+      if (totalTargetSec - elapsedSec > 0) totalEndedNotified = false;
+      playBeep(500, 'sine', 0.15);
+      updateDisplays();
+    }
+
+    function jumpToStageIndex(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= stages.length) return;
+      let plannedElapsedUntilTarget = 0;
+      for (let i = 0; i < targetIdx; i++) {
+        stages[i].elapsedSec = stages[i].allocatedSec;
+        plannedElapsedUntilTarget += stages[i].allocatedSec;
+      }
+      for (let i = targetIdx; i < stages.length; i++) {
+        stages[i].elapsedSec = 0;
+      }
+
+      currentStageIndex = targetIdx;
+      elapsedSec = plannedElapsedUntilTarget;
+      stageZeroPromptShown = false;
+      rewinding = false;
+      updateRewindButtonUI();
+      totalEndedNotified = (totalTargetSec - elapsedSec) <= 0;
+
+      playBeep(720, 'sine', 0.25);
+      showEventComment(`⏭ Adiantou para o horário posterior: ${stages[targetIdx].name}`, "phase-change");
+      updateDisplays();
+    }
+
+    // =========================================================================
+    // JANELA FLUTUANTE / POP-UP AUTÔNOMA
+    // =========================================================================
     function syncPipWindow() {
       if (!pipWindowRef || pipWindowRef.closed) {
         pipWindowRef = null;
@@ -1450,76 +1579,30 @@
         txtPopoutPip.textContent = "Pop-up";
         return;
       }
-
-      const doc = pipWindowRef.document;
-      const pipPhaseTitle = doc.getElementById("pipPhaseTitle");
-      const pipMinPhase = doc.getElementById("pipMinPhase");
-      const pipDispPhase = doc.getElementById("pipDispPhase");
-      const pipWinPhase = doc.getElementById("pipWinPhase");
-      const pipTagOverPhase = doc.getElementById("pipTagOverPhase");
-
-      const pipTotalStatus = doc.getElementById("pipTotalStatus");
-      const pipMinTotal = doc.getElementById("pipMinTotal");
-      const pipDispTotal = doc.getElementById("pipDispTotal");
-      const pipWinTotal = doc.getElementById("pipWinTotal");
-      const pipTagOverTotal = doc.getElementById("pipTagOverTotal");
-
-      const pipPlay1 = doc.getElementById("pipPlay1");
-      const pipPlay2 = doc.getElementById("pipPlay2");
-      const pipBtnPlayMain = doc.getElementById("pipBtnPlayMain");
-
-      if (!pipPhaseTitle) return;
-
-      const remainingTotalSec = totalTargetSec - elapsedSec;
-      const isTotalOver = remainingTotalSec < 0;
-
-      pipDispTotal.textContent = formatTimeWithSign(remainingTotalSec);
-      pipMinTotal.textContent = formatMinutesOnly(remainingTotalSec);
-      if (isTotalOver) {
-        pipWinTotal.classList.add("in-overtime");
-        pipDispTotal.classList.add("is-negative");
-        pipTagOverTotal.style.display = "inline-block";
-        pipTotalStatus.textContent = "GRAVAÇÃO ESTOURADA";
-      } else {
-        pipWinTotal.classList.remove("in-overtime");
-        pipDispTotal.classList.remove("is-negative");
-        pipTagOverTotal.style.display = "none";
-        pipTotalStatus.textContent = "Tempo Total de Gravação";
-      }
-
-      const stage = stages[currentStageIndex];
-      if (stage) {
-        const remStage = stage.allocatedSec - stage.elapsedSec;
-        const isStageOver = remStage < 0;
-        pipPhaseTitle.textContent = stage.name;
-        pipMinPhase.textContent = formatMinutesOnly(remStage);
-        pipDispPhase.textContent = formatTimeWithSign(remStage);
-
-        if (isStageOver) {
-          pipWinPhase.classList.add("in-overtime");
-          pipDispPhase.classList.add("is-negative");
-          pipTagOverPhase.style.display = "inline-block";
-        } else {
-          pipWinPhase.classList.remove("in-overtime");
-          pipDispPhase.classList.remove("is-negative");
-          pipTagOverPhase.style.display = "none";
+      try {
+        if (typeof pipWindowRef.receiveSyncFromMain === "function") {
+          const st = stages[currentStageIndex];
+          pipWindowRef.receiveSyncFromMain({
+            running,
+            rewinding,
+            stageName: st ? st.name : "Gravação Encerrada",
+            stageRemSec: st ? (st.allocatedSec - st.elapsedSec) : 0,
+            stageElapsed: st ? st.elapsedSec : 0,
+            totalRemSec: totalTargetSec - elapsedSec,
+            totalElapsed: elapsedSec,
+            totalEnded: totalEndedNotified
+          });
         }
-      } else {
-        pipPhaseTitle.textContent = "Gravação Finalizada";
-        pipMinPhase.textContent = "00";
-        pipDispPhase.textContent = "00:00:00";
-      }
-
-      const playIcon = running ? "⏸" : "▶";
-      if (pipPlay1) pipPlay1.textContent = playIcon;
-      if (pipPlay2) pipPlay2.textContent = playIcon;
-      if (pipBtnPlayMain) {
-        pipBtnPlayMain.textContent = running ? "⏸ Pausar" : "▶ Iniciar";
-        pipBtnPlayMain.style.background = running ? "#d97706" : "#059669";
-      }
+      } catch (e) {}
     }
 
     function populatePipDocument(targetWin) {
+      const initialStage = stages[currentStageIndex];
+      const initStageName = initialStage ? initialStage.name : "Introdução";
+      const initStageMin = initialStage ? Math.max(1, Math.round((initialStage.allocatedSec - initialStage.elapsedSec) / 60)) : 5;
+      const initTotalMin = Math.max(1, Math.round((totalTargetSec - elapsedSec) / 60));
+      const initMode = selPipMode.value;
+
       const doc = targetWin.document;
       doc.open();
       doc.write(`
@@ -1527,34 +1610,116 @@
         <html lang="pt-BR">
         <head>
           <meta charset="UTF-8">
-          <title>SnapTimer - Retorno Estúdio</title>
-          <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+          <title>SnapTimer - Janela Flutuante</title>
+          <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
           <style>
             * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
             body {
               background: #090d16;
               color: #f1f5f9;
-              padding: 10px;
+              padding: 8px;
               display: flex;
               flex-direction: column;
-              gap: 10px;
+              gap: 7px;
               user-select: none;
             }
+            .pip-top-bar {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              background: #131b2e;
+              border: 1px solid #1e293b;
+              border-radius: 8px;
+              padding: 5px 8px;
+              gap: 5px;
+            }
+            .pip-ind-btn {
+              background: #1e293b;
+              border: 1px solid #38bdf8;
+              color: #38bdf8;
+              font-size: 10px;
+              font-weight: 700;
+              padding: 4px 8px;
+              border-radius: 5px;
+              cursor: pointer;
+            }
+            .pip-ind-btn.is-ind {
+              background: #d97706;
+              border-color: #fbbf24;
+              color: #ffffff;
+            }
+            .pip-view-sel {
+              background: #0f172a;
+              color: #f1f5f9;
+              border: 1px solid #334155;
+              border-radius: 5px;
+              font-size: 10px;
+              padding: 3px 5px;
+              font-weight: 600;
+            }
+            .pip-ind-panel {
+              display: none;
+              background: #0f172a;
+              border: 1px dashed #38bdf8;
+              border-radius: 8px;
+              padding: 7px;
+              gap: 6px;
+              flex-direction: column;
+            }
+            .pip-ind-panel.open { display: flex; }
+            .pip-ind-grid {
+              display: grid;
+              grid-template-columns: 1.5fr 1fr 1fr;
+              gap: 5px;
+            }
+            .pip-ind-grid label {
+              font-size: 9px;
+              color: #94a3b8;
+              display: block;
+              margin-bottom: 2px;
+            }
+            .pip-ind-grid input {
+              background: #182238;
+              border: 1px solid #334155;
+              color: #f1f5f9;
+              border-radius: 4px;
+              padding: 4px 6px;
+              font-size: 11px;
+              font-weight: 700;
+              width: 100%;
+            }
+            .pip-banner {
+              display: none;
+              padding: 7px 9px;
+              border-radius: 8px;
+              font-size: 11px;
+              font-weight: 700;
+              text-align: center;
+            }
+            .pip-banner.visible { display: block; }
+            .pip-banner.phase-change { background: #065f46; border: 1px solid #34d399; color: #ecfdf5; }
+            .pip-banner.phase-ended { background: #92400e; border: 1px solid #fbbf24; color: #fffbeb; }
+            .pip-banner.total-ended { background: #991b1b; border: 1px solid #f87171; color: #ffffff; }
+            .st-banner-actions { display: flex; justify-content: center; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+            .st-banner-btn { border: none; border-radius: 4px; padding: 4px 7px; font-size: 10px; font-weight: 700; color: #fff; cursor: pointer; }
+            .st-banner-btn.cont { background: #059669; }
+            .st-banner-btn.regr { background: #d97706; }
+            .st-banner-btn.next { background: #2563eb; }
+
             .snap-window {
               background: #131b2e;
               border: 1px solid #1e293b;
-              box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
               border-radius: 12px;
               overflow: hidden;
             }
             .snap-window.in-overtime {
               border-color: #ef4444;
-              box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+              box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
             }
             .snap-titlebar {
               background: #182238;
               border-bottom: 1px solid #1e293b;
-              padding: 6px 12px;
+              padding: 5px 10px;
               display: flex;
               align-items: center;
               justify-content: space-between;
@@ -1566,8 +1731,8 @@
             .snap-title-text {
               display: flex;
               align-items: center;
-              gap: 6px;
-              font-size: 12px;
+              gap: 5px;
+              font-size: 11px;
               color: #f1f5f9;
               font-weight: 600;
             }
@@ -1583,7 +1748,7 @@
             .snap-controls-bar {
               background: #0d1322;
               border-bottom: 1px solid #1e293b;
-              padding: 6px 12px;
+              padding: 5px 10px;
               display: flex;
               align-items: center;
               justify-content: space-between;
@@ -1593,36 +1758,27 @@
             .snap-minutes-group {
               display: flex;
               align-items: center;
-              gap: 6px;
-              font-weight: 500;
+              gap: 5px;
             }
-            .snap-input-box {
-              width: 40px;
+            .snap-input-edit {
+              width: 46px;
               height: 22px;
               background: #182238;
-              border: 1px solid #334155;
+              border: 1px solid #38bdf8;
               border-radius: 4px;
               text-align: center;
               font-family: 'JetBrains Mono', monospace;
               font-size: 11px;
-              line-height: 20px;
               font-weight: 700;
               color: #38bdf8;
             }
-            .snap-action-btns {
-              display: flex;
-              align-items: center;
-              gap: 6px;
-            }
+            .snap-action-btns { display: flex; gap: 5px; }
             .snap-round-btn {
               width: 24px;
               height: 24px;
               border-radius: 6px;
               border: 1px solid #334155;
               background: #131b2e;
-              display: flex;
-              align-items: center;
-              justify-content: center;
               font-size: 10px;
               cursor: pointer;
               color: #f1f5f9;
@@ -1631,134 +1787,481 @@
             .snap-display {
               font-family: 'JetBrains Mono', monospace;
               font-weight: 700;
-              font-size: 46px;
+              font-size: 42px;
               line-height: 1.1;
               letter-spacing: -1.5px;
               text-align: center;
-              padding: 12px 6px;
-              margin: 8px;
+              padding: 10px 6px;
+              margin: 7px;
               border-radius: 8px;
               background: #030712;
               border: 1px solid #1f2937;
             }
-            .display-yellow {
-              color: #facc15;
-              text-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
-            }
-            .display-red {
-              color: #f87171;
-              text-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
-            }
-            .snap-display.is-negative {
-              color: #ef4444;
-              text-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
-            }
+            .display-yellow { color: #facc15; }
+            .display-red { color: #f87171; }
+            .snap-display.is-negative { color: #ef4444; }
             .pip-footer-nav {
               display: grid;
-              grid-template-columns: 1fr 1.4fr 1fr;
-              gap: 6px;
+              grid-template-columns: 1fr 1fr 1.3fr 1fr;
+              gap: 5px;
             }
             .nav-btn {
               border: none;
               border-radius: 6px;
-              padding: 7px 6px;
-              font-size: 11px;
+              padding: 7px 4px;
+              font-size: 10px;
               font-weight: 700;
               color: #fff;
               cursor: pointer;
             }
-            .nav-btn:active { transform: scale(0.97); }
           </style>
         </head>
         <body>
-          <!-- JANELA AMARELA: FASE ATUAL -->
-          <div class="snap-window" id="pipWinPhase">
+          <div class="pip-top-bar">
+            <button type="button" id="pipToggleIndBtn" class="pip-ind-btn">🔓 Independente: OFF</button>
+            <select id="pipViewSel" class="pip-view-sel">
+              <option value="both" ${initMode === 'both' ? 'selected' : ''}>Os 2 Visores</option>
+              <option value="phase" ${initMode === 'phase' ? 'selected' : ''}>Só Amarelo</option>
+              <option value="total" ${initMode === 'total' ? 'selected' : ''}>Só Vermelho</option>
+            </select>
+          </div>
+
+          <div id="pipIndPanel" class="pip-ind-panel">
+            <div class="pip-ind-grid">
+              <div>
+                <label>Nome da Etapa:</label>
+                <input type="text" id="pipIndName" value="${initStageName}">
+              </div>
+              <div>
+                <label>Etapa (min):</label>
+                <input type="number" id="pipIndPhaseMin" min="0" max="300" value="${initStageMin}">
+              </div>
+              <div>
+                <label>Total (min):</label>
+                <input type="number" id="pipIndTotalMin" min="0" max="600" value="${initTotalMin}">
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <select id="pipIndZeroMode" style="flex:1;background:#182238;color:#f1f5f9;border:1px solid #334155;border-radius:4px;padding:4px;font-size:10px;">
+                <option value="continue">Ao zerar: Continuar (-)</option>
+                <option value="rewind">Ao zerar: Não continuar (Regredir)</option>
+                <option value="stop">Ao zerar: Encerrar e Pausar</option>
+              </select>
+              <button type="button" id="pipIndApplyBtn" style="background:#0284c7;color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;">Aplicar</button>
+            </div>
+          </div>
+
+          <div id="pipEventBanner" class="pip-banner"></div>
+
+          <div class="snap-window" id="pipWinPhase" style="display:${(initMode === 'both' || initMode === 'phase') ? 'block' : 'none'};">
             <div class="snap-titlebar">
               <div class="snap-title-text">
                 <span>⏱️</span>
-                <span>SnapTimer - <strong id="pipPhaseTitle">Introdução</strong></span>
-                <span class="snap-overtime-tag" id="pipTagOverPhase">ESTOURO</span>
+                <span>SnapTimer - <strong id="pipPhaseTitle">${initStageName}</strong></span>
+                <span class="snap-overtime-tag" id="pipTagOverPhase">ENCERRADA</span>
               </div>
             </div>
             <div class="snap-controls-bar">
               <div class="snap-minutes-group">
                 <span>Restante:</span>
-                <div class="snap-input-box" id="pipMinPhase">05</div>
+                <input type="number" class="snap-input-edit" id="pipMinPhase" min="0" max="300" value="${initStageMin}">
                 <span>min</span>
               </div>
               <div class="snap-action-btns">
-                <button type="button" class="snap-round-btn" id="pipPlay1">▶</button>
-                <button type="button" class="snap-round-btn" id="pipReset1">■</button>
+                <button type="button" class="snap-round-btn" id="pipRew1" title="Regredir 30s">⏪</button>
+                <button type="button" class="snap-round-btn" id="pipPlay1" title="Iniciar/Pausar">▶</button>
+                <button type="button" class="snap-round-btn" id="pipReset1" title="Reiniciar">■</button>
               </div>
             </div>
-            <div id="pipDispPhase" class="snap-display display-yellow">00:05:00</div>
+            <div id="pipDispPhase" class="snap-display display-yellow">00:${String(initStageMin).padStart(2, '0')}:00</div>
           </div>
 
-          <!-- JANELA VERMELHA: TEMPO TOTAL -->
-          <div class="snap-window" id="pipWinTotal">
+          <div class="snap-window" id="pipWinTotal" style="display:${(initMode === 'both' || initMode === 'total') ? 'block' : 'none'};">
             <div class="snap-titlebar">
               <div class="snap-title-text">
                 <span>🎬</span>
                 <span>SnapTimer - <strong id="pipTotalStatus">Tempo Total de Gravação</strong></span>
-                <span class="snap-overtime-tag" id="pipTagOverTotal">ESTOURADA</span>
+                <span class="snap-overtime-tag" id="pipTagOverTotal">ENCERRADO</span>
               </div>
             </div>
             <div class="snap-controls-bar">
               <div class="snap-minutes-group">
                 <span>Restante:</span>
-                <div class="snap-input-box" id="pipMinTotal">57</div>
+                <input type="number" class="snap-input-edit" id="pipMinTotal" min="0" max="600" value="${initTotalMin}">
                 <span>min</span>
               </div>
               <div class="snap-action-btns">
-                <button type="button" class="snap-round-btn" id="pipPlay2">▶</button>
-                <button type="button" class="snap-round-btn" id="pipReset2">■</button>
+                <button type="button" class="snap-round-btn" id="pipRew2" title="Regredir 30s">⏪</button>
+                <button type="button" class="snap-round-btn" id="pipPlay2" title="Iniciar/Pausar">▶</button>
+                <button type="button" class="snap-round-btn" id="pipReset2" title="Reiniciar">■</button>
               </div>
             </div>
-            <div id="pipDispTotal" class="snap-display display-red">00:57:00</div>
+            <div id="pipDispTotal" class="snap-display display-red">00:${String(initTotalMin).padStart(2, '0')}:00</div>
           </div>
 
-          <!-- BARRA RÁPIDA DE CONTROLE DE ETAPA -->
           <div class="pip-footer-nav">
-            <button type="button" class="nav-btn" id="pipBtnPrev" style="background:#475569;">◀ Anterior</button>
+            <button type="button" class="nav-btn" id="pipBtnPrev" style="background:#475569;">◀ Ant</button>
+            <button type="button" class="nav-btn" id="pipBtnRew" style="background:#b45309;">⏪ Regredir</button>
             <button type="button" class="nav-btn" id="pipBtnPlayMain" style="background:#059669;">▶ Iniciar</button>
-            <button type="button" class="nav-btn" id="pipBtnNext" style="background:#2563eb;">Próxima ▶</button>
+            <button type="button" class="nav-btn" id="pipBtnNext" style="background:#2563eb;">Adiantar ▶</button>
           </div>
+
+          <script>
+            (function() {
+              let indMode = false;
+              let indRunning = false;
+              let indRewinding = false;
+              let indTimer = null;
+              let indLastTick = null;
+
+              let phaseName = ${JSON.stringify(initStageName)};
+              let phaseTarget = ${initStageMin * 60};
+              let phaseElapsed = 0;
+
+              let totalTarget = ${initTotalMin * 60};
+              let totalElapsed = 0;
+
+              const toggleIndBtn = document.getElementById("pipToggleIndBtn");
+              const indPanel = document.getElementById("pipIndPanel");
+              const viewSel = document.getElementById("pipViewSel");
+              const winPhase = document.getElementById("pipWinPhase");
+              const winTotal = document.getElementById("pipWinTotal");
+
+              const inpName = document.getElementById("pipIndName");
+              const inpPMin = document.getElementById("pipIndPhaseMin");
+              const inpTMin = document.getElementById("pipIndTotalMin");
+              const zeroModeSel = document.getElementById("pipIndZeroMode");
+              const applyBtn = document.getElementById("pipIndApplyBtn");
+
+              const minPhaseBox = document.getElementById("pipMinPhase");
+              const minTotalBox = document.getElementById("pipMinTotal");
+              const dispPhase = document.getElementById("pipDispPhase");
+              const dispTotal = document.getElementById("pipDispTotal");
+              const titlePhase = document.getElementById("pipPhaseTitle");
+              const statusTotal = document.getElementById("pipTotalStatus");
+              const tagPhase = document.getElementById("pipTagOverPhase");
+              const tagTotal = document.getElementById("pipTagOverTotal");
+              const banner = document.getElementById("pipEventBanner");
+
+              const btnPlayMain = document.getElementById("pipBtnPlayMain");
+              const btnPlay1 = document.getElementById("pipPlay1");
+              const btnPlay2 = document.getElementById("pipPlay2");
+              const btnRew = document.getElementById("pipBtnRew");
+
+              function fmt(sec) {
+                const neg = sec < 0;
+                const t = Math.abs(Math.round(sec));
+                const h = Math.floor(t / 3600);
+                const m = Math.floor((t % 3600) / 60);
+                const s = t % 60;
+                return (neg ? "-" : "") + String(h).padStart(2,'0') + ":" + String(m).padStart(2,'0') + ":" + String(s).padStart(2,'0');
+              }
+
+              function showLocalBanner(msg, cls) {
+                banner.textContent = msg;
+                banner.className = "pip-banner visible " + cls;
+              }
+
+              function renderInd() {
+                const pRem = phaseTarget - phaseElapsed;
+                const tRem = totalTarget - totalElapsed;
+
+                titlePhase.textContent = phaseName;
+                dispPhase.textContent = fmt(pRem);
+                if (document.activeElement !== minPhaseBox) minPhaseBox.value = Math.max(0, Math.ceil(pRem / 60));
+
+                if (pRem <= 0 && phaseElapsed > 0) {
+                  winPhase.classList.add("in-overtime");
+                  dispPhase.classList.add("is-negative");
+                  tagPhase.style.display = "inline-block";
+                } else {
+                  winPhase.classList.remove("in-overtime");
+                  dispPhase.classList.remove("is-negative");
+                  tagPhase.style.display = "none";
+                }
+
+                dispTotal.textContent = fmt(tRem);
+                if (document.activeElement !== minTotalBox) minTotalBox.value = Math.max(0, Math.ceil(tRem / 60));
+                if (tRem <= 0 && totalElapsed > 0) {
+                  winTotal.classList.add("in-overtime");
+                  dispTotal.classList.add("is-negative");
+                  tagTotal.style.display = "inline-block";
+                  statusTotal.textContent = "TEMPO GERAL ENCERRADO";
+                } else {
+                  winTotal.classList.remove("in-overtime");
+                  dispTotal.classList.remove("is-negative");
+                  tagTotal.style.display = "none";
+                  statusTotal.textContent = "Tempo Total (Independente)";
+                }
+
+                const ico = indRunning ? "⏸" : "▶";
+                btnPlay1.textContent = ico;
+                btnPlay2.textContent = ico;
+                btnPlayMain.textContent = indRunning ? "⏸ Pausar" : "▶ Iniciar";
+                btnPlayMain.style.background = indRunning ? "#d97706" : "#059669";
+                btnRew.style.background = indRewinding ? "#ea580c" : "#b45309";
+                btnRew.textContent = indRewinding ? "⏪ Regredindo" : "⏪ Regredir";
+              }
+
+              function tickInd() {
+                const now = Date.now();
+                const dt = (now - indLastTick) / 1000;
+                indLastTick = now;
+
+                if (indRewinding) {
+                  phaseElapsed = Math.max(0, phaseElapsed - dt);
+                  totalElapsed = Math.max(0, totalElapsed - dt);
+                } else {
+                  phaseElapsed += dt;
+                  totalElapsed += dt;
+
+                  const pRem = phaseTarget - phaseElapsed;
+                  if (pRem <= 0 && pRem + dt > 0) {
+                    const zm = zeroModeSel.value;
+                    if (zm === "rewind") {
+                      indRewinding = true;
+                      showLocalBanner("⏪ Etapa Encerrada: Regredindo o tempo!", "phase-ended");
+                    } else if (zm === "stop") {
+                      clearInterval(indTimer);
+                      indRunning = false;
+                      showLocalBanner("⏱️ Etapa Encerrada!", "phase-ended");
+                    } else {
+                      showLocalBanner("⏱️ Etapa Encerrada (Continuando...)", "phase-ended");
+                    }
+                  }
+                  if (totalTarget - totalElapsed <= 0 && (totalTarget - (totalElapsed - dt)) > 0) {
+                    showLocalBanner("🎬 TEMPO GERAL ENCERRADO!", "total-ended");
+                  }
+                }
+                renderInd();
+              }
+
+              function enableIndependentMode() {
+                if (!indMode) {
+                  indMode = true;
+                  toggleIndBtn.textContent = "🔓 Independente: ON";
+                  toggleIndBtn.classList.add("is-ind");
+                  indPanel.classList.add("open");
+                }
+              }
+
+              toggleIndBtn.addEventListener("click", () => {
+                indMode = !indMode;
+                if (indMode) {
+                  toggleIndBtn.textContent = "🔓 Independente: ON";
+                  toggleIndBtn.classList.add("is-ind");
+                  indPanel.classList.add("open");
+                  renderInd();
+                } else {
+                  clearInterval(indTimer);
+                  indRunning = false;
+                  indRewinding = false;
+                  toggleIndBtn.textContent = "🔓 Independente: OFF";
+                  toggleIndBtn.classList.remove("is-ind");
+                  indPanel.classList.remove("open");
+                  banner.className = "pip-banner";
+                  if (window.opener && window.opener.__snapSyncBack) window.opener.__snapSyncBack();
+                }
+              });
+
+              applyBtn.addEventListener("click", () => {
+                enableIndependentMode();
+                phaseName = inpName.value || "Etapa Livre";
+                phaseTarget = (parseInt(inpPMin.value, 10) || 0) * 60;
+                phaseElapsed = 0;
+                totalTarget = (parseInt(inpTMin.value, 10) || 0) * 60;
+                totalElapsed = 0;
+                indRewinding = false;
+                banner.className = "pip-banner";
+                renderInd();
+              });
+
+              minPhaseBox.addEventListener("change", () => {
+                enableIndependentMode();
+                const m = parseInt(minPhaseBox.value, 10) || 0;
+                phaseTarget = m * 60;
+                phaseElapsed = 0;
+                inpPMin.value = m;
+                renderInd();
+              });
+
+              minTotalBox.addEventListener("change", () => {
+                enableIndependentMode();
+                const m = parseInt(minTotalBox.value, 10) || 0;
+                totalTarget = m * 60;
+                totalElapsed = 0;
+                inpTMin.value = m;
+                renderInd();
+              });
+
+              viewSel.addEventListener("change", () => {
+                const v = viewSel.value;
+                winPhase.style.display = (v === "both" || v === "phase") ? "block" : "none";
+                winTotal.style.display = (v === "both" || v === "total") ? "block" : "none";
+              });
+
+              function handlePlay() {
+                if (indMode) {
+                  if (indRunning) {
+                    clearInterval(indTimer);
+                    indRunning = false;
+                  } else {
+                    indLastTick = Date.now();
+                    indTimer = setInterval(tickInd, 100);
+                    indRunning = true;
+                  }
+                  renderInd();
+                } else if (window.opener && window.opener.__snapCmd) {
+                  window.opener.__snapCmd("toggle");
+                }
+              }
+
+              function handleReset() {
+                if (indMode) {
+                  clearInterval(indTimer);
+                  indRunning = false;
+                  indRewinding = false;
+                  phaseElapsed = 0;
+                  totalElapsed = 0;
+                  banner.className = "pip-banner";
+                  renderInd();
+                } else if (window.opener && window.opener.__snapCmd) {
+                  window.opener.__snapCmd("reset");
+                }
+              }
+
+              function handleRewindToggleOrStep(stepOnly) {
+                if (indMode) {
+                  if (stepOnly) {
+                    phaseElapsed = Math.max(0, phaseElapsed - 30);
+                    totalElapsed = Math.max(0, totalElapsed - 30);
+                  } else {
+                    indRewinding = !indRewinding;
+                  }
+                  renderInd();
+                } else if (window.opener && window.opener.__snapCmd) {
+                  window.opener.__snapCmd(stepOnly ? "rew30" : "toggleRew");
+                }
+              }
+
+              btnPlayMain.addEventListener("click", handlePlay);
+              btnPlay1.addEventListener("click", handlePlay);
+              btnPlay2.addEventListener("click", handlePlay);
+              document.getElementById("pipReset1").addEventListener("click", handleReset);
+              document.getElementById("pipReset2").addEventListener("click", handleReset);
+              document.getElementById("pipRew1").addEventListener("click", () => handleRewindToggleOrStep(true));
+              document.getElementById("pipRew2").addEventListener("click", () => handleRewindToggleOrStep(true));
+              btnRew.addEventListener("click", () => handleRewindToggleOrStep(false));
+
+              document.getElementById("pipBtnPrev").addEventListener("click", () => {
+                if (indMode) {
+                  phaseElapsed = Math.max(0, phaseElapsed - 60);
+                  totalElapsed = Math.max(0, totalElapsed - 60);
+                  renderInd();
+                } else if (window.opener && window.opener.__snapCmd) {
+                  window.opener.__snapCmd("prev");
+                }
+              });
+
+              document.getElementById("pipBtnNext").addEventListener("click", () => {
+                if (indMode) {
+                  phaseElapsed += 60;
+                  totalElapsed += 60;
+                  renderInd();
+                } else if (window.opener && window.opener.__snapCmd) {
+                  window.opener.__snapCmd("next");
+                }
+              });
+
+              window.isIndependent = function() { return indMode; };
+              window.receiveSyncFromMain = function(data) {
+                if (indMode) return;
+                phaseName = data.stageName;
+                phaseTarget = data.stageRemSec + data.stageElapsed;
+                phaseElapsed = data.stageElapsed;
+                totalTarget = data.totalRemSec + data.totalElapsed;
+                totalElapsed = data.totalElapsed;
+
+                titlePhase.textContent = data.stageName;
+                dispPhase.textContent = fmt(data.stageRemSec);
+                minPhaseBox.value = Math.max(0, Math.ceil(data.stageRemSec / 60));
+                inpName.value = data.stageName;
+                inpPMin.value = Math.max(0, Math.ceil(data.stageRemSec / 60));
+
+                if (data.stageRemSec <= 0 && data.stageElapsed > 0) {
+                  winPhase.classList.add("in-overtime");
+                  dispPhase.classList.add("is-negative");
+                  tagPhase.style.display = "inline-block";
+                } else {
+                  winPhase.classList.remove("in-overtime");
+                  dispPhase.classList.remove("is-negative");
+                  tagPhase.style.display = "none";
+                }
+
+                dispTotal.textContent = fmt(data.totalRemSec);
+                minTotalBox.value = Math.max(0, Math.ceil(data.totalRemSec / 60));
+                inpTMin.value = Math.max(0, Math.ceil(data.totalRemSec / 60));
+
+                if (data.totalRemSec <= 0 && (data.totalElapsed > 0 || data.totalEnded)) {
+                  winTotal.classList.add("in-overtime");
+                  dispTotal.classList.add("is-negative");
+                  tagTotal.style.display = "inline-block";
+                  statusTotal.textContent = "TEMPO GERAL ENCERRADO";
+                } else {
+                  winTotal.classList.remove("in-overtime");
+                  dispTotal.classList.remove("is-negative");
+                  tagTotal.style.display = "none";
+                  statusTotal.textContent = "Tempo Total de Gravação";
+                }
+
+                const ico = data.running ? "⏸" : "▶";
+                btnPlay1.textContent = ico;
+                btnPlay2.textContent = ico;
+                btnPlayMain.textContent = data.running ? "⏸ Pausar" : "▶ Iniciar";
+                btnPlayMain.style.background = data.running ? "#d97706" : "#059669";
+                btnRew.style.background = data.rewinding ? "#ea580c" : "#b45309";
+              };
+            })();
+          <\/script>
         </body>
         </html>
       `);
       doc.close();
-
-      doc.getElementById("pipPlay1").addEventListener("click", toggleTimer);
-      doc.getElementById("pipPlay2").addEventListener("click", toggleTimer);
-      doc.getElementById("pipReset1").addEventListener("click", resetTimer);
-      doc.getElementById("pipReset2").addEventListener("click", resetTimer);
-      doc.getElementById("pipBtnPlayMain").addEventListener("click", toggleTimer);
-      doc.getElementById("pipBtnPrev").addEventListener("click", returnToPrevStage);
-      doc.getElementById("pipBtnNext").addEventListener("click", () => advanceToNextStage(true));
 
       targetWin.addEventListener("pagehide", () => {
         pipWindowRef = null;
         btnPopoutPip.classList.remove("active-pip");
         txtPopoutPip.textContent = "Pop-up";
       });
-
-      applyPipLayoutVisibility();
     }
 
+    window.__snapSyncBack = syncPipWindow;
+    window.__snapCmd = function (cmd) {
+      if (cmd === "toggle") toggleTimer();
+      else if (cmd === "reset") resetTimer();
+      else if (cmd === "rew30") rewindTimeSeconds(30);
+      else if (cmd === "toggleRew") {
+        rewinding = !rewinding;
+        updateRewindButtonUI();
+        if (rewinding && !running) startTimer();
+        updateDisplays();
+      } else if (cmd === "prev") returnToPrevStage();
+      else if (cmd === "next") advanceToNextStage(true);
+    };
+
     async function openPopoutWithMode(modeOverride = null) {
-      if (modeOverride) {
-        selPipMode.value = modeOverride;
-      }
-
+      if (modeOverride) selPipMode.value = modeOverride;
       const mode = selPipMode.value;
-      const targetHeight = mode === "both" ? 395 : 225;
+      const targetHeight = mode === "both" ? 480 : 305;
 
-      // Se já estiver aberta, apenas atualiza o modo e redimensiona se possível
       if (pipWindowRef && !pipWindowRef.closed) {
-        applyPipLayoutVisibility();
-        syncPipWindow();
         try {
-          pipWindowRef.resizeTo(380, targetHeight);
+          const sel = pipWindowRef.document.getElementById("pipViewSel");
+          if (sel) {
+            sel.value = mode;
+            sel.dispatchEvent(new Event("change"));
+          }
+          pipWindowRef.resizeTo(395, targetHeight);
           pipWindowRef.focus();
         } catch (e) {}
         return;
@@ -1766,28 +2269,23 @@
 
       try {
         if ("documentPictureInPicture" in window) {
-          pipWindowRef = await window.documentPictureInPicture.requestWindow({
-            width: 370,
-            height: targetHeight
-          });
+          pipWindowRef = await window.documentPictureInPicture.requestWindow({ width: 390, height: targetHeight });
           populatePipDocument(pipWindowRef);
           btnPopoutPip.classList.add("active-pip");
           txtPopoutPip.textContent = "Fechar Pop-up";
           syncPipWindow();
           return;
         }
-      } catch (err) {
-        console.warn("Document PiP indisponível neste contexto, usando janela pop-up padrão:", err);
-      }
+      } catch (err) {}
 
-      pipWindowRef = window.open("", "SnapTimerPopout", `width=385,height=${targetHeight + 25},menubar=no,toolbar=no,location=no,status=no,resizable=yes`);
+      pipWindowRef = window.open("", "SnapTimerPopout", `width=400,height=${targetHeight + 25},menubar=no,toolbar=no,location=no,status=no,resizable=yes`);
       if (pipWindowRef) {
         populatePipDocument(pipWindowRef);
         btnPopoutPip.classList.add("active-pip");
         txtPopoutPip.textContent = "Fechar Pop-up";
         syncPipWindow();
       } else {
-        alert("O navegador bloqueou a janela pop-up. Permita pop-ups para este site no ícone da barra de endereços.");
+        alert("O navegador bloqueou o Pop-up. Permita pop-ups na barra de endereços.");
       }
     }
 
@@ -1802,14 +2300,9 @@
       }
     });
 
-    // Ao mudar o seletor (Os 2 / Só Fase / Só Total) com o pop-up já aberto, atualiza na hora
     selPipMode.addEventListener("change", () => {
-      if (pipWindowRef && !pipWindowRef.closed) {
-        openPopoutWithMode(selPipMode.value);
-      }
+      if (pipWindowRef && !pipWindowRef.closed) openPopoutWithMode(selPipMode.value);
     });
-
-    // Botões individuais nas barras de título de cada janela (❐)
     btnPopSinglePhase.addEventListener("click", () => openPopoutWithMode("phase"));
     btnPopSingleTotal.addEventListener("click", () => openPopoutWithMode("total"));
 
@@ -1818,35 +2311,41 @@
     // =========================================================================
     function updateDisplays() {
       const remainingTotalSec = totalTargetSec - elapsedSec;
-      const isTotalOvertime = remainingTotalSec < 0;
+      const isTotalOverOrZero = remainingTotalSec <= 0 && (elapsedSec > 0 || totalEndedNotified);
 
       dispTotal.textContent = formatTimeWithSign(remainingTotalSec);
       lblMinTotal.textContent = formatMinutesOnly(remainingTotalSec);
 
-      if (isTotalOvertime) {
+      if (rewinding) {
+        mainStatusDot.className = "st-status-dot rewinding";
+      } else if (isTotalOverOrZero) {
+        mainStatusDot.className = "st-status-dot overtime";
+      } else {
+        mainStatusDot.className = "st-status-dot";
+      }
+
+      if (isTotalOverOrZero) {
         winTotal.classList.add("in-overtime");
         dispTotal.classList.add("is-negative");
         tagOvertimeTotal.style.display = "inline-block";
-        lblTotalStatus.textContent = "GRAVAÇÃO ESTOURADA";
-        mainStatusDot.className = "st-status-dot overtime";
+        lblTotalStatus.textContent = "TEMPO GERAL ENCERRADO";
       } else {
         winTotal.classList.remove("in-overtime");
         dispTotal.classList.remove("is-negative");
         tagOvertimeTotal.style.display = "none";
-        lblTotalStatus.textContent = "Tempo Total de Gravação";
-        mainStatusDot.className = "st-status-dot";
+        lblTotalStatus.textContent = rewinding ? "Regredindo Tempo..." : "Tempo Total de Gravação";
       }
 
       const stage = stages[currentStageIndex];
       if (stage) {
         const remainingStageSec = stage.allocatedSec - stage.elapsedSec;
-        const isStageOvertime = remainingStageSec < 0;
+        const isStageOverOrZero = remainingStageSec <= 0 && stage.elapsedSec > 0;
 
         dispPhase.textContent = formatTimeWithSign(remainingStageSec);
         lblPhaseTitle.textContent = stage.name;
         lblMinPhase.textContent = formatMinutesOnly(remainingStageSec);
 
-        if (isStageOvertime) {
+        if (isStageOverOrZero) {
           winPhase.classList.add("in-overtime");
           dispPhase.classList.add("is-negative");
           tagOvertimePhase.style.display = "inline-block";
@@ -1857,7 +2356,7 @@
         }
       } else {
         dispPhase.textContent = "00:00:00";
-        lblPhaseTitle.textContent = "Gravação Finalizada";
+        lblPhaseTitle.textContent = "Gravação Encerrada";
         lblMinPhase.textContent = "00";
         winPhase.classList.remove("in-overtime");
         dispPhase.classList.remove("is-negative");
@@ -1872,49 +2371,66 @@
       stagesList.innerHTML = stages.map((st, i) => {
         let statusClass = "";
         let prefix = `${i + 1}. `;
-
         if (i < currentStageIndex) {
           statusClass = "completed";
           prefix += "✓ ";
         } else if (i === currentStageIndex) {
-          const isOver = (st.allocatedSec - st.elapsedSec) < 0;
+          const isOver = (st.allocatedSec - st.elapsedSec) <= 0 && st.elapsedSec > 0;
           statusClass = isOver ? "active overtime" : "active";
           prefix += "▶ ";
         }
-
         const allocMins = (st.allocatedSec / 60).toFixed(1).replace('.0', '');
-        const isCut = st.allocatedSec < st.originalSec;
-        const cutDifference = Math.round((st.originalSec - st.allocatedSec) / 60);
+        const diffSec = st.allocatedSec - st.originalSec;
+        const diffMins = Math.round(Math.abs(diffSec) / 60);
+        const diffBadgeText = diffMins >= 1 ? `${diffMins}m` : `${Math.round(Math.abs(diffSec))}s`;
+
+        let badgeHtml = "";
+        if (diffSec < 0) {
+          badgeHtml = `<span class="st-badge-cut" title="Desconto por estouro">-${diffBadgeText}</span>`;
+        } else if (diffSec > 0) {
+          badgeHtml = `<span class="st-badge-bonus" title="Sobra transferida de etapa antecipada">+${diffBadgeText}</span>`;
+        }
 
         return `
-          <li class="st-stage-row ${statusClass}">
+          <li class="st-stage-row ${statusClass}" data-stage-idx="${i}" title="Clique para adiantar para este horário">
             <span>${prefix}${st.name}</span>
             <div class="st-stage-time-info">
-              ${isCut ? `<span class="st-badge-cut" title="Corte de compensação por estouro anterior">-${cutDifference}m</span>` : ''}
+              ${badgeHtml}
               <span>${allocMins} min (${formatTimeWithSign(st.allocatedSec)})</span>
             </div>
           </li>
         `;
       }).join('');
 
+      stagesList.querySelectorAll(".st-stage-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const idx = parseInt(row.getAttribute("data-stage-idx"), 10);
+          if (!isNaN(idx)) jumpToStageIndex(idx);
+        });
+      });
+
       lblProgress.textContent = `Etapa ${Math.min(currentStageIndex + 1, stages.length)} de ${stages.length}`;
     }
 
     function goToIntroduction() {
+      rewinding = false;
+      updateRewindButtonUI();
       const introIdx = stages.findIndex(s => s.id === 'intro');
       if (introIdx !== -1) {
         currentStageIndex = introIdx;
         stages[introIdx].elapsedSec = 0;
+        stageZeroPromptShown = false;
         playBeep(700, 'sine', 0.25);
+        showEventComment("⏮ Retornado para: Introdução", "phase-change");
         updateDisplays();
       } else {
         selIntroMode.value = "include_add";
         buildInitialSchedule(false);
         const newIntroIdx = stages.findIndex(s => s.id === 'intro');
-        if (newIntroIdx !== -1) {
-          currentStageIndex = newIntroIdx;
-        }
+        if (newIntroIdx !== -1) currentStageIndex = newIntroIdx;
+        stageZeroPromptShown = false;
         playBeep(700, 'sine', 0.25);
+        showEventComment("⏮ Introdução ativada e iniciada", "phase-change");
         updateDisplays();
       }
     }
@@ -1923,30 +2439,53 @@
       const currentStage = stages[currentStageIndex];
       if (!currentStage) return;
 
-      const overtimeSec = currentStage.elapsedSec - currentStage.allocatedSec;
-      if (overtimeSec > 0 && chkAutoDeductOvertime.checked) {
-        applyOvertimeCut(overtimeSec);
-        playBeep(520, 'square', 0.25);
+      rewinding = false;
+      updateRewindButtonUI();
+
+      const finishedStageName = currentStage.name;
+      const deltaSec = currentStage.allocatedSec - currentStage.elapsedSec;
+      let transferMsg = "";
+
+      if (chkAutoDeductOvertime.checked && currentStageIndex < stages.length - 1) {
+        if (deltaSec < 0) {
+          const overtimeSec = Math.abs(deltaSec);
+          applyOvertimeCut(overtimeSec);
+          playBeep(520, 'square', 0.25);
+          transferMsg = ` (-${Math.round(overtimeSec)}s descontados)`;
+        } else if (deltaSec > 1) {
+          applyUnusedBonus(deltaSec);
+          playBeep(780, 'sine', 0.2);
+          transferMsg = ` (+${Math.round(deltaSec)}s somados à próxima)`;
+        }
       }
 
       if (currentStageIndex < stages.length - 1) {
         currentStageIndex++;
+        stageZeroPromptShown = false;
+        const nextStageName = stages[currentStageIndex].name;
         playBeep(660, 'sine', 0.2);
+        showEventComment(`✅ "${finishedStageName}" Encerrada${transferMsg} ➔ Iniciando: ${nextStageName}`, "phase-change");
         updateDisplays();
       } else {
-        if (!chkAllowOvertime.checked && !manual) {
+        totalEndedNotified = true;
+        if (selZeroAction.value !== "continue_neg" && !manual) {
           stopTimer();
-          btnPlayText.textContent = "Gravação Concluída";
-          playBeep(440, 'triangle', 0.5);
+          btnPlayText.textContent = "Gravação Encerrada";
         }
+        playBeep(440, 'triangle', 0.5);
+        showEventComment(`🎬 "${finishedStageName}" Encerrada — Tempo Geral Encerrado!`, "total-ended", true);
         updateDisplays();
       }
     }
 
     function returnToPrevStage() {
       if (currentStageIndex > 0) {
+        rewinding = false;
+        updateRewindButtonUI();
         currentStageIndex--;
+        stageZeroPromptShown = false;
         playBeep(550, 'sine', 0.15);
+        showEventComment(`◀ Retornou para a etapa: ${stages[currentStageIndex].name}`, "phase-change");
         updateDisplays();
       }
     }
@@ -1954,12 +2493,12 @@
     function triggerManualCompensation() {
       const currentStage = stages[currentStageIndex];
       if (!currentStage) return;
-
       const overtimeSec = currentStage.elapsedSec - currentStage.allocatedSec;
       if (overtimeSec > 0) {
         applyOvertimeCut(overtimeSec);
         currentStage.allocatedSec = currentStage.elapsedSec;
         playBeep(900, 'triangle', 0.3);
+        showEventComment(`✂ Estouro de ${Math.round(overtimeSec)}s compensado nas etapas seguintes`, "phase-ended");
         updateDisplays();
       }
     }
@@ -1969,31 +2508,62 @@
       const deltaSec = (now - lastTickTime) / 1000;
       lastTickTime = now;
 
-      elapsedSec += deltaSec;
       const currentStage = stages[currentStageIndex];
+
+      if (rewinding) {
+        elapsedSec = Math.max(0, elapsedSec - deltaSec);
+        if (currentStage) {
+          currentStage.elapsedSec = Math.max(0, currentStage.elapsedSec - deltaSec);
+          if (currentStage.allocatedSec - currentStage.elapsedSec > 0) stageZeroPromptShown = false;
+        }
+        if (totalTargetSec - elapsedSec > 0) totalEndedNotified = false;
+
+        if (elapsedSec <= 0 && (!currentStage || currentStage.elapsedSec <= 0)) {
+          rewinding = false;
+          updateRewindButtonUI();
+          stopTimer();
+          showEventComment("⏮ Regressão concluída no início da contagem.", "phase-change");
+        }
+        updateDisplays();
+        return;
+      }
+
+      elapsedSec += deltaSec;
       if (currentStage) {
         currentStage.elapsedSec += deltaSec;
-
         const stageRemaining = currentStage.allocatedSec - currentStage.elapsedSec;
 
-        if (stageRemaining <= 0 && stageRemaining + deltaSec > 0) {
+        if (stageRemaining <= 0 && !stageZeroPromptShown) {
+          stageZeroPromptShown = true;
           playBeep(880, 'square', 0.3);
-        }
 
-        if (chkAutoAdvance.checked && currentStage.elapsedSec >= currentStage.allocatedSec) {
-          if (currentStageIndex < stages.length - 1) {
-            advanceToNextStage(false);
+          const action = selZeroAction.value;
+          if (action === "auto_next") {
+            if (currentStageIndex < stages.length - 1) {
+              advanceToNextStage(false);
+            }
+          } else if (action === "stop_rewind") {
+            stopTimer();
+            showEventComment(`⏱️ Etapa "${currentStage.name}" Encerrada! Escolha continuar, regredir ou adiantar:`, "phase-ended", true, true);
+          } else {
+            showEventComment(`⏱️ Etapa "${currentStage.name}" Encerrada! (Continuando contagem...)`, "phase-ended", true, true);
           }
         }
       }
 
-      if (!chkAllowOvertime.checked && (totalTargetSec - elapsedSec) <= 0) {
-        elapsedSec = totalTargetSec;
-        stopTimer();
-        btnPlayText.textContent = "Tempo Encerrado";
+      const totalRemaining = totalTargetSec - elapsedSec;
+      if (totalRemaining <= 0 && !totalEndedNotified) {
+        totalEndedNotified = true;
         playBeep(440, 'sawtooth', 0.6);
-        updateDisplays();
-        return;
+        showEventComment("🎬 TEMPO GERAL ENCERRADO!", "total-ended", true, true);
+
+        if (selZeroAction.value !== "continue_neg") {
+          elapsedSec = totalTargetSec;
+          stopTimer();
+          btnPlayText.textContent = "Tempo Encerrado";
+          updateDisplays();
+          return;
+        }
       }
 
       updateDisplays();
@@ -2034,48 +2604,43 @@
       buildInitialSchedule(true);
     }
 
-    // Handlers para Recolher / Expandir
     btnToggleCfg.addEventListener("click", () => {
       const isHidden = cfgPanelWrapper.style.display === "none";
-      if (isHidden) {
-        cfgPanelWrapper.style.display = "block";
-        txtToggleCfg.textContent = "Ocultar";
-        icoToggleCfg.textContent = "▲";
-        cfgHeader.classList.remove("collapsed-border");
-      } else {
-        cfgPanelWrapper.style.display = "none";
-        txtToggleCfg.textContent = "Opções";
-        icoToggleCfg.textContent = "▼";
-        cfgHeader.classList.add("collapsed-border");
-      }
+      cfgPanelWrapper.style.display = isHidden ? "block" : "none";
+      txtToggleCfg.textContent = isHidden ? "Ocultar" : "Opções";
+      icoToggleCfg.textContent = isHidden ? "▲" : "▼";
+      cfgHeader.classList.toggle("collapsed-border", !isHidden);
     });
 
     btnToggleStages.addEventListener("click", () => {
       const isHidden = stagesListWrapper.style.display === "none";
-      if (isHidden) {
-        stagesListWrapper.style.display = "block";
-        txtToggleStages.textContent = "Ocultar Etapas";
-        icoToggleStages.textContent = "▲";
-        stageCardHeader.classList.add("has-bottom-margin");
-      } else {
-        stagesListWrapper.style.display = "none";
-        txtToggleStages.textContent = "Exibir Etapas";
-        icoToggleStages.textContent = "▼";
-        stageCardHeader.classList.remove("has-bottom-margin");
-      }
+      stagesListWrapper.style.display = isHidden ? "block" : "none";
+      txtToggleStages.textContent = isHidden ? "Ocultar Etapas" : "Exibir Etapas";
+      icoToggleStages.textContent = isHidden ? "▲" : "▼";
+      stageCardHeader.classList.toggle("has-bottom-margin", isHidden);
     });
 
-    // Eventos de Botões
     btnPlayMaster.addEventListener("click", toggleTimer);
     btnResetMaster.addEventListener("click", resetTimer);
     btnMiniPlay1.addEventListener("click", toggleTimer);
     btnMiniPlay2.addEventListener("click", toggleTimer);
     btnMiniReset1.addEventListener("click", resetTimer);
     btnMiniReset2.addEventListener("click", resetTimer);
+    btnMiniRewind1.addEventListener("click", () => rewindTimeSeconds(30));
+    btnMiniRewind2.addEventListener("click", () => rewindTimeSeconds(30));
 
     btnGoIntro.addEventListener("click", goToIntroduction);
     btnPrevPhase.addEventListener("click", returnToPrevStage);
     btnNextPhase.addEventListener("click", () => advanceToNextStage(true));
+
+    btnToggleRewindMode.addEventListener("click", () => {
+      rewinding = !rewinding;
+      updateRewindButtonUI();
+      if (rewinding && !running) startTimer();
+      updateDisplays();
+    });
+
+    btnRewind30Sec.addEventListener("click", () => rewindTimeSeconds(30));
     btnManualCompensate.addEventListener("click", triggerManualCompensation);
 
     btnAddMin.addEventListener("click", () => {
@@ -2083,16 +2648,17 @@
       if (stage) {
         stage.allocatedSec += 60;
         totalTargetSec += 60;
+        if (totalTargetSec - elapsedSec > 0) totalEndedNotified = false;
+        if (stage.allocatedSec - stage.elapsedSec > 0) stageZeroPromptShown = false;
         updateDisplays();
       }
     });
 
-    btnSubMin.addEventListener("click", () => {
-      const stage = stages[currentStageIndex];
-      if (stage && stage.allocatedSec > 60) {
-        stage.allocatedSec -= 60;
-        totalTargetSec = Math.max(0, totalTargetSec - 60);
-        updateDisplays();
+    btnJumpStage.addEventListener("click", () => {
+      const targetIdx = parseInt(selJumpStage.value, 10);
+      if (!isNaN(targetIdx)) {
+        jumpToStageIndex(targetIdx);
+        selJumpStage.value = "";
       }
     });
 
@@ -2102,13 +2668,9 @@
       buildInitialSchedule(false);
     });
     selIntroMode.addEventListener("change", () => {
-      if (selSessionPlan.value === "custom") {
-        autoCalculateDevelopmentForTarget(readSafeInt(inpCustomTotal, 50));
-      }
+      if (selSessionPlan.value === "custom") autoCalculateDevelopmentForTarget(readSafeInt(inpCustomTotal, 50));
       buildInitialSchedule(false);
     });
-    selEnem.addEventListener("change", () => buildInitialSchedule(false));
-    selEnemRedirect.addEventListener("change", () => buildInitialSchedule(false));
 
     [inpIntro, inpDev, inpOrient, inpExec, inpSoc, inpEnem, inpConcl].forEach(inp => {
       inp.addEventListener("input", () => buildInitialSchedule(false));
@@ -2116,8 +2678,6 @@
     });
 
     selCutStrategy.addEventListener("change", updateDisplays);
-    chkAllowOvertime.addEventListener("change", updateDisplays);
-    chkAutoAdvance.addEventListener("change", updateDisplays);
 
     applyPlanPreset();
   })();
